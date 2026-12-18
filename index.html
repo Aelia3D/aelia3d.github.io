@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="NdiJigi06xS-IfwN8_GyZt2ptgpLcFLjbETBxHjfcAo">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CVrzsVXjRCbJqNgZLP+u8Y/+C+E/ZArq5KqvzrqSKjQ=' 'sha256-/hAxpk9TGPTvr9c8vxy2GI/Q5KfcnD02jqMUaYJ1MIQ=' 'sha256-Z5SUCXY5cJag5McgPTgxR2C+uaaMiG1cqGDQBXl+NpI=' 'sha256-kJlca9odLG8u41f2MXFCaFauwj4/o6PWGJhueMNmk/g='; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob: https: wss: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CVrzsVXjRCbJqNgZLP+u8Y/+C+E/ZArq5KqvzrqSKjQ=' 'sha256-e9sVWVCoRqr22EZHXtSD1baiDBlFrneQCGd1uM2k4Gc=' 'sha256-Z5SUCXY5cJag5McgPTgxR2C+uaaMiG1cqGDQBXl+NpI=' 'sha256-kJlca9odLG8u41f2MXFCaFauwj4/o6PWGJhueMNmk/g='; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob: https: wss: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src data:">
 <meta name="referrer" content="no-referrer">
 <script>
 (function(){'use strict';
@@ -6409,8 +6409,9 @@ function geo(){const r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePi
 function hit(e){const g=S.geo;if(!g)return -2;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
  if(Math.hypot(x-g.cx,y-g.cy)<=g.rC+6)return -1;
  let best=-2,bd=1e9;for(let i=0;i<N;i++){const d=Math.hypot(x-g.P[i][0],y-g.P[i][1]);if(d<=g.rN+10&&d<bd){bd=d;best=i;}}return best;}
+const EXM='例(これは書き方の見本です。実際のテーマとはちがうので、内容はまねしないこと): テーマが「電気」なら、工学では「電気回路・発電所・送電線・モーター」、医学・健康では「電気メス・心電図・ペースメーカー・除細動器」、のように、その分野で実際に使われている、具体的なものや仕組みを、名前をあげて書く。テーマが「海」で工学なら、「洋上風力発電・波力発電・潮力発電・海洋掘削・船舶・海底ケーブル」のように書く。';
 function detailPrompt(T,i){const f=F[i];const hint=i===6?'「'+T+'」に関する、時代順のできごとを並べた「## 年表」の節を、必ず入れてください。':i===7?'「'+T+'」の、場所ごとの例を入れてください。':i===5?'「'+T+'」に関する式や数の関係も、入れてください。':'';
- return '【大事】説明するのは、あくまで「'+T+'」です。「'+f[0]+'」という分野そのものの一般的な解説(分野とは何か、分野の歴史や用語など)は、書かないでください。「'+T+'」を主役にして、「'+T+'」が「'+f[0]+'」('+f[2]+')の面で、どう関わっているか・何がわかっているかだけを、日本語で、できるだけ広く、くわしく書いてください。'+hint+'「## 見出し」で始まる節を4〜6個、書いてください。見出しも内容も、すべて「'+T+'」についてのものにします。各節は、短い段落か、「- 」で始まる箇条書きにします。最初の節は「## ひとことで」(「'+T+'」と「'+f[0]+'」の関係を、2文以内)にします。確かなことだけを書き、年代・人名・数値は、確実なものだけ書いてください。わからないことは書かないでください。前置きやあいさつは不要です。';}
+ return '【最重要】テーマは「'+T+'」です。「'+T+'」が、「'+f[0]+'」('+f[2]+')の分野で、実際にどう使われているか・どう関わっているかを、具体的に書いてください。'+EXM+'「'+f[0]+'」という分野そのものの一般的な解説は、書かないでください。ほかの分野でも通用するような、あいまいな説明も書かないでください。「'+f[0]+'」の分野でなければ書けない、具体的なもの・できごと・仕組みを、名前をあげて、5つ以上、あげてください。'+hint+'出力は、「## 見出し」で始まる節を4〜6個にします。見出しも内容も、すべて「'+T+'」についてのものにします。各節は、短い段落か、「- 」で始まる箇条書きにします。最初の節は「## ひとことで」(「'+T+'」と「'+f[0]+'」の関係を、2文以内)にします。確かなことだけを書き、年代・人名・数値は、確実なものだけ書いてください。わからないことは書かないでください。前置きやあいさつは不要です。';}
 const G=[
  ['どんな力・エネルギーが働くか','運動・光・熱・電気の、どれと関係するか','数式や法則で表せるか','実験で、どう確かめられるか'],
  ['どんな物質・原子・分子でできているか','どんな反応や変化が起こるか','どんな性質(溶ける・燃えるなど)があるか','つくる・取り出す方法はあるか'],
@@ -6428,12 +6429,13 @@ const G=[
  ['「それは何か」と問うと、どう考えられてきたか','信仰・神話・儀式では、どう扱われるか','人はそれを、どう意味づけてきたか','自分は、どう考えるか'],
  ['どんな道具・機械に使われているか','ものづくりで、どう利用・加工されるか','情報技術・自動化と、どう関わるか','環境・安全の面で、どんな工夫があるか'],
  ['人のからだで、どんな働きをするか','健康・病気・食べ物と、どう関係するか','足りない・多すぎると、どうなるか','予防・治療に、どう使われるか']];
-async function wikiGet(T,fn){const base='https://ja.wikipedia.org/w/api.php?format=json&origin=*&action=query&generator=search&gsrnamespace=0&gsrlimit=3&prop=extracts&exintro=1&explaintext=1&exlimit=3&exchars=600&gsrsearch=';
- const q=async s=>{const r=await fetch(base+encodeURIComponent(s));if(!r.ok)throw new Error('http');const j=await r.json();return j.query?Object.values(j.query.pages).sort((a,b)=>a.index-b.index).filter(p=>p.extract&&p.extract.length>30&&p.title!==fn&&p.title.indexOf(T)>=0).slice(0,2).map(p=>({title:p.title,extract:p.extract.trim(),url:'https://ja.wikipedia.org/wiki/'+encodeURIComponent(p.title)})):[];};
- const fs=fn.split('・')[0];let r=await q(T+' '+fs);if(!r.length)r=await q(T+'の'+fs);return r;}
+const FW=[['物理','物理学'],['化学'],['生物','生き物'],['天文','宇宙'],['地球','気象','惑星'],['数学','数理'],['歴史'],['地理','分布'],['経済','産業','貿易'],['社会','法律','政治'],['文学','言語','詩'],['美術','絵画'],['音楽','歌'],['哲学','宗教','神話'],['工学','発電','技術'],['医学','医療','健康']];
+async function wikiGet(T,fn,i){const base='https://ja.wikipedia.org/w/api.php?format=json&origin=*&action=query&generator=search&gsrnamespace=0&gsrlimit=4&prop=extracts&exintro=1&explaintext=1&exlimit=4&exchars=600&gsrsearch=';
+ const q=async s=>{const r=await fetch(base+encodeURIComponent(s));if(!r.ok)throw new Error('http');const j=await r.json();return j.query?Object.values(j.query.pages).sort((a,b)=>a.index-b.index).filter(p=>p.extract&&p.extract.length>30&&p.title!==fn&&p.title!==T&&p.title.indexOf(T)>=0).slice(0,2).map(p=>({title:p.title,extract:p.extract.trim(),url:'https://ja.wikipedia.org/wiki/'+encodeURIComponent(p.title)})):[];};
+ for(const w of (FW[i]||[fn.split('・')[0]]).slice(0,3)){const r=await q(T+' '+w);if(r.length)return r;}return [];}
 function getDet(i){const k=S.theme+'|'+i;return S.det[k]||(S.det[k]={ai:'idle',wk:'idle'});}
 function loadDet(i){const d=getDet(i),tok=S.tok,T=S.theme,again=()=>{if(tok===S.tok&&S.sel===i&&S.theme===T)setPanel();};
- if(d.wk==='idle'){d.wk='load';wikiGet(T,F[i][0]).then(r=>{d.wk=r&&r.length?r:'none';},()=>{d.wk='none';}).then(again);}
+ if(d.wk==='idle'){d.wk='load';wikiGet(T,F[i][0],i).then(r=>{d.wk=r&&r.length?r:'none';},()=>{d.wk='none';}).then(again);}
  if(d.ai==='idle'){d.ai='load';Promise.race([AeliaTools.ask(detailPrompt(T,i)),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),40000))]).then(t=>{const x=String(t||'').trim();d.ai=x.length>20?x:'fail';},()=>{d.ai='fail';}).then(again);}}
 function fillDetail(dt,i){loadDet(i);const d=getDet(i),T=S.theme,f=F[i];
  const ln=(txt,cls)=>{const e=document.createElement('div');e.className=cls||'ld';e.textContent=txt;dt.appendChild(e);return e;};
@@ -6442,7 +6444,7 @@ function fillDetail(dt,i){loadDet(i);const d=getDet(i),T=S.theme,f=F[i];
  else{const a=document.createElement('div');try{AeliaTools.render(d.ai,a);}catch(e){a.textContent=d.ai;}dt.appendChild(a);ln('AIが作った説明です。まちがいがあるかもしれないので、大事なことは、本や先生で確かめてください。','nt');}
  const h=document.createElement('h3');h.textContent='Wikipedia';dt.appendChild(h);
  if(d.wk==='load')ln('Wikipediaで、「'+T+'」と「'+f[0].split('・')[0]+'」の記事を探しています…');
- else if(d.wk==='none')ln('Wikipediaに、「'+T+'」と「'+f[0].split('・')[0]+'」を合わせた記事は、見つかりませんでした。');
+ else if(d.wk==='none')ln('Wikipediaに、「'+T+'」と「'+f[0].split('・')[0]+'」に関わる記事は、見つかりませんでした。');
  else d.wk.forEach(w=>{const t=document.createElement('div');t.style.fontWeight='700';t.style.marginTop='6px';t.textContent='「'+w.title+'」';dt.appendChild(t);const p=document.createElement('p');p.textContent=w.extract;dt.appendChild(p);const a=document.createElement('a');a.href=w.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Wikipediaで続きを読む';a.style.fontSize='12.5px';dt.appendChild(a);});
  const h2=document.createElement('h3');h2.textContent='「'+T+'」を、'+f[0]+'の目で見る切り口';dt.appendChild(h2);
  const ul=document.createElement('ul');G[i].forEach(x=>{const li=document.createElement('li');li.textContent='「'+T+'」は、'+x+'?';ul.appendChild(li);});dt.appendChild(ul);}
@@ -6459,7 +6461,7 @@ function setPanel(){panel.textContent='';sheet.hidden=true;
   if(S.mode==='ai'){const n=document.createElement('div');n.className='nt';n.textContent='AIが作った説明です。まちがいがあるかもしれません。';p.appendChild(n);}
   sheet.hidden=false;sheet.querySelector('.shh b').textContent=S.theme+' × '+f[0]+'(すべて)';const dt=sheet.querySelector('.dt');dt.textContent='';fillDetail(dt,S.sel);}
  panel.appendChild(h);panel.appendChild(p);}
-function qPrompt(T){return '「'+T+'」というテーマが、次の'+N+'個の分野と、どうつながるかを、日本語で説明してください。JSONだけを出力(前置き・コードブロック不要)。形式:{"items":[{"f":"分野名","k":"つながりのキーワード(8字以内)","t":"つながりの説明(60字以内。中学生にもわかる言葉で)"}]}。分野は、次の名前のとおりに、この順で'+N+'個ぜんぶ:'+F.map(x=>x[0]+'('+x[2]+')').join('、')+'。まちがいのない、確かなことだけを書くこと。つながりが弱い分野も、確かな範囲で、「直接の関係は小さいですが、…」の形で書く。';}
+function qPrompt(T){return '「'+T+'」というテーマが、次の'+N+'個の分野で、それぞれ実際にどう使われている・どう関わっているかを、日本語で説明してください。JSONだけを出力(前置き・コードブロック不要)。形式:{"items":[{"f":"分野名","k":"つながりのキーワード(8字以内。その分野での具体的な名前)","t":"その分野ならではの具体例を、名前をあげて書く説明(60字以内。中学生にもわかる言葉で)"}]}。分野は、次の名前のとおりに、この順で'+N+'個ぜんぶ:'+F.map(x=>x[0]+'('+x[2]+')').join('、')+'。'+EXM+'分野ごとに、ちがう内容にすること(どの分野にも通じる同じ説明を、くり返さない)。まちがいのない、確かなことだけを書くこと。つながりが弱い分野は、確かな範囲で、「直接の関係は小さいですが、…」の形で書く。';}
 async function fetchData(T,tok){
  try{const txt=await AeliaTools.ask(qPrompt(T));if(tok!==S.tok)return;
   const m=String(txt).match(/\{[\s\S]*\}/);const j=JSON.parse(m[0]);const by={};(j.items||[]).forEach(x=>{if(x&&x.f)by[String(x.f).trim()]=x;});
