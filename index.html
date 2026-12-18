@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="NdiJigi06xS-IfwN8_GyZt2ptgpLcFLjbETBxHjfcAo">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CVrzsVXjRCbJqNgZLP+u8Y/+C+E/ZArq5KqvzrqSKjQ=' 'sha256-e9sVWVCoRqr22EZHXtSD1baiDBlFrneQCGd1uM2k4Gc=' 'sha256-Z5SUCXY5cJag5McgPTgxR2C+uaaMiG1cqGDQBXl+NpI=' 'sha256-kJlca9odLG8u41f2MXFCaFauwj4/o6PWGJhueMNmk/g='; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob: https: wss: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CVrzsVXjRCbJqNgZLP+u8Y/+C+E/ZArq5KqvzrqSKjQ=' 'sha256-8TQU7BhNnp7h/a/DN2+RMiGXcEWSnjhkDRY8RvF8G5Q=' 'sha256-Z5SUCXY5cJag5McgPTgxR2C+uaaMiG1cqGDQBXl+NpI=' 'sha256-kJlca9odLG8u41f2MXFCaFauwj4/o6PWGJhueMNmk/g='; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob: https: wss: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src data:">
 <meta name="referrer" content="no-referrer">
 <script>
 (function(){'use strict';
@@ -6391,7 +6391,7 @@ function build(){
  cv=root.querySelector('canvas');cx=cv.getContext('2d');panel=root.querySelector('.pn');sheet=root.querySelector('.sh');inp=root.querySelector('input');
  cv.style.touchAction='manipulation';
  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.x==='close')close();else if(b.dataset.x==='snd'){mute=!mute;b.textContent='音: '+(mute?'OFF':'ON');if(mute&&MG&&AC){MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setValueAtTime(0,AC.currentTime);}}else if(b.dataset.x==='go')start(inp.value);else if(b.dataset.x==='dclose'){S.sel=-1;setPanel();}else if(b.dataset.x==='retry'){if(S.sel>=0){delete S.det[S.theme+'|'+S.sel];setPanel();}}else if(b.dataset.eg){inp.value=b.dataset.eg;start(b.dataset.eg);}});
+  if(b.dataset.x==='close')close();else if(b.dataset.x==='snd'){mute=!mute;b.textContent='音: '+(mute?'OFF':'ON');if(mute&&MG&&AC){MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setValueAtTime(0,AC.currentTime);}}else if(b.dataset.x==='go')start(inp.value);else if(b.dataset.x==='more'){if(S.sel>=0){loadDet(S.sel);setPanel();}}else if(b.dataset.x==='again'){S.mode='load';S.data=null;S.det={};S.wait=false;const tk=++S.tok;setPanel();fetchData(S.theme,tk);}else if(b.dataset.x==='dclose'){S.sel=-1;setPanel();}else if(b.dataset.x==='retry'){if(S.sel>=0){delete S.det[S.theme+'|'+S.sel];loadDet(S.sel);setPanel();}}else if(b.dataset.eg){inp.value=b.dataset.eg;start(b.dataset.eg);}});
  inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();start(inp.value);}});
  cv.addEventListener('pointerdown',e=>{const i=hit(e);S.sel=i;setPanel();});
  cv.addEventListener('pointermove',e=>{S.hov=hit(e);cv.style.cursor=S.hov>=-1&&S.hov!==-2?'pointer':'default';});
@@ -6429,24 +6429,30 @@ const G=[
  ['「それは何か」と問うと、どう考えられてきたか','信仰・神話・儀式では、どう扱われるか','人はそれを、どう意味づけてきたか','自分は、どう考えるか'],
  ['どんな道具・機械に使われているか','ものづくりで、どう利用・加工されるか','情報技術・自動化と、どう関わるか','環境・安全の面で、どんな工夫があるか'],
  ['人のからだで、どんな働きをするか','健康・病気・食べ物と、どう関係するか','足りない・多すぎると、どうなるか','予防・治療に、どう使われるか']];
-const FW=[['物理','物理学'],['化学'],['生物','生き物'],['天文','宇宙'],['地球','気象','惑星'],['数学','数理'],['歴史'],['地理','分布'],['経済','産業','貿易'],['社会','法律','政治'],['文学','言語','詩'],['美術','絵画'],['音楽','歌'],['哲学','宗教','神話'],['工学','発電','技術'],['医学','医療','健康']];
-async function wikiGet(T,fn,i){const base='https://ja.wikipedia.org/w/api.php?format=json&origin=*&action=query&generator=search&gsrnamespace=0&gsrlimit=4&prop=extracts&exintro=1&explaintext=1&exlimit=4&exchars=600&gsrsearch=';
- const q=async s=>{const r=await fetch(base+encodeURIComponent(s));if(!r.ok)throw new Error('http');const j=await r.json();return j.query?Object.values(j.query.pages).sort((a,b)=>a.index-b.index).filter(p=>p.extract&&p.extract.length>30&&p.title!==fn&&p.title!==T&&p.title.indexOf(T)>=0).slice(0,2).map(p=>({title:p.title,extract:p.extract.trim(),url:'https://ja.wikipedia.org/wiki/'+encodeURIComponent(p.title)})):[];};
- for(const w of (FW[i]||[fn.split('・')[0]]).slice(0,3)){const r=await q(T+' '+w);if(r.length)return r;}return [];}
-function getDet(i){const k=S.theme+'|'+i;return S.det[k]||(S.det[k]={ai:'idle',wk:'idle'});}
+let AQ=Promise.resolve();
+function askQ(prompt,tok){const run=async()=>{for(let k=0;k<4;k++){if(tok!==S.tok)throw new Error('cancel');
+  try{const t=await Promise.race([AeliaTools.ask(prompt),new Promise((_,rej)=>setTimeout(()=>rej(Object.assign(new Error('timeout'),{text:'AIの返事が、時間内に来ませんでした。'})),80000))]);S.wait=false;return t;}
+  catch(e){if(e&&e.message==='rate'&&k<3){S.wait=true;if(tok===S.tok)setPanel();await new Promise(o=>setTimeout(o,16000));continue;}S.wait=false;throw e;}}};
+ const p=AQ.then(run,run);AQ=p.catch(()=>{}).then(()=>new Promise(o=>setTimeout(o,1500)));return p;}
+function getDet(i){const k=S.theme+'|'+i;return S.det[k]||(S.det[k]={ai:'idle',err:''});}
 function loadDet(i){const d=getDet(i),tok=S.tok,T=S.theme,again=()=>{if(tok===S.tok&&S.sel===i&&S.theme===T)setPanel();};
- if(d.wk==='idle'){d.wk='load';wikiGet(T,F[i][0],i).then(r=>{d.wk=r&&r.length?r:'none';},()=>{d.wk='none';}).then(again);}
- if(d.ai==='idle'){d.ai='load';Promise.race([AeliaTools.ask(detailPrompt(T,i)),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),40000))]).then(t=>{const x=String(t||'').trim();d.ai=x.length>20?x:'fail';},()=>{d.ai='fail';}).then(again);}}
-function fillDetail(dt,i){loadDet(i);const d=getDet(i),T=S.theme,f=F[i];
+ if(d.ai!=='idle')return;d.ai='load';
+ askQ(detailPrompt(T,i),tok).then(t=>{const x=String(t||'').trim();if(x.length>20)d.ai=x;else{d.ai='fail';d.err='うまく答えられませんでした。';}},e=>{d.ai='fail';d.err=(e&&e.text)||'AIにつながれませんでした。';}).then(again);}
+function fillDetail(dt,i){const d=getDet(i),T=S.theme,f=F[i],D=S.data&&S.data[i];
  const ln=(txt,cls)=>{const e=document.createElement('div');e.className=cls||'ld';e.textContent=txt;dt.appendChild(e);return e;};
- if(d.ai==='load')ln('AIが、くわしい説明を作っています…(できしだい、ここに出ます)');
- else if(d.ai==='fail'){ln('AIの説明は、作れませんでした(ネットワークやAIが使えない可能性があります)。');const b=document.createElement('button');b.dataset.x='retry';b.textContent='もう一度調べる';dt.appendChild(b);}
- else{const a=document.createElement('div');try{AeliaTools.render(d.ai,a);}catch(e){a.textContent=d.ai;}dt.appendChild(a);ln('AIが作った説明です。まちがいがあるかもしれないので、大事なことは、本や先生で確かめてください。','nt');}
- const h=document.createElement('h3');h.textContent='Wikipedia';dt.appendChild(h);
- if(d.wk==='load')ln('Wikipediaで、「'+T+'」と「'+f[0].split('・')[0]+'」の記事を探しています…');
- else if(d.wk==='none')ln('Wikipediaに、「'+T+'」と「'+f[0].split('・')[0]+'」に関わる記事は、見つかりませんでした。');
- else d.wk.forEach(w=>{const t=document.createElement('div');t.style.fontWeight='700';t.style.marginTop='6px';t.textContent='「'+w.title+'」';dt.appendChild(t);const p=document.createElement('p');p.textContent=w.extract;dt.appendChild(p);const a=document.createElement('a');a.href=w.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Wikipediaで続きを読む';a.style.fontSize='12.5px';dt.appendChild(a);});
- const h2=document.createElement('h3');h2.textContent='「'+T+'」を、'+f[0]+'の目で見る切り口';dt.appendChild(h2);
+ const btn=(x,txt)=>{const b=document.createElement('button');b.dataset.x=x;b.textContent=txt;dt.appendChild(b);};
+ const hd=t=>{const e=document.createElement('h3');e.textContent=t;dt.appendChild(e);};
+ hd('AIの回答');
+ if(D){const p=document.createElement('p');p.textContent=D.t;dt.appendChild(p);
+  if(D.d&&D.d.length){const ul=document.createElement('ul');D.d.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li);});dt.appendChild(ul);}
+  ln('AIが作った説明です。まちがいがあるかもしれないので、大事なことは、本や先生で確かめてください。','nt');
+  if(d.ai==='idle')btn('more','もっとくわしくAIに聞く');
+  else if(d.ai==='load')ln('AIが、もっとくわしい説明を作っています…'+(S.wait?'(混み合っているので、少し待っています)':''));
+  else if(d.ai==='fail'){ln(d.err||'くわしい説明を作れませんでした。');btn('retry','もう一度聞く');}
+  else{hd('くわしい説明');const a=document.createElement('div');try{AeliaTools.render(d.ai,a);}catch(e){a.textContent=d.ai;}dt.appendChild(a);}}
+ else if(S.mode==='load')ln('AIが、「'+T+'」と各分野のつながりを作っています…(できしだい、ここに出ます)'+(S.wait?'(混み合っているので、少し待っています)':''));
+ else{ln((S.err||'AIの回答を作れませんでした。')+'(ネットワークやAIが使えない可能性があります)');btn('again','もう一度AIに聞く');}
+ hd('「'+T+'」を、'+f[0]+'の目で見る切り口');
  const ul=document.createElement('ul');G[i].forEach(x=>{const li=document.createElement('li');li.textContent='「'+T+'」は、'+x+'?';ul.appendChild(li);});dt.appendChild(ul);}
 function setPanel(){panel.textContent='';sheet.hidden=true;
  const h=document.createElement('h3'),p=document.createElement('div');
@@ -6461,16 +6467,20 @@ function setPanel(){panel.textContent='';sheet.hidden=true;
   if(S.mode==='ai'){const n=document.createElement('div');n.className='nt';n.textContent='AIが作った説明です。まちがいがあるかもしれません。';p.appendChild(n);}
   sheet.hidden=false;sheet.querySelector('.shh b').textContent=S.theme+' × '+f[0]+'(すべて)';const dt=sheet.querySelector('.dt');dt.textContent='';fillDetail(dt,S.sel);}
  panel.appendChild(h);panel.appendChild(p);}
-function qPrompt(T){return '「'+T+'」というテーマが、次の'+N+'個の分野で、それぞれ実際にどう使われている・どう関わっているかを、日本語で説明してください。JSONだけを出力(前置き・コードブロック不要)。形式:{"items":[{"f":"分野名","k":"つながりのキーワード(8字以内。その分野での具体的な名前)","t":"その分野ならではの具体例を、名前をあげて書く説明(60字以内。中学生にもわかる言葉で)"}]}。分野は、次の名前のとおりに、この順で'+N+'個ぜんぶ:'+F.map(x=>x[0]+'('+x[2]+')').join('、')+'。'+EXM+'分野ごとに、ちがう内容にすること(どの分野にも通じる同じ説明を、くり返さない)。まちがいのない、確かなことだけを書くこと。つながりが弱い分野は、確かな範囲で、「直接の関係は小さいですが、…」の形で書く。';}
-async function fetchData(T,tok){
- try{const txt=await AeliaTools.ask(qPrompt(T));if(tok!==S.tok)return;
-  const m=String(txt).match(/\{[\s\S]*\}/);const j=JSON.parse(m[0]);const by={};(j.items||[]).forEach(x=>{if(x&&x.f)by[String(x.f).trim()]=x;});
-  const out=F.map(f=>{const x=by[f[0]];return x&&x.t?{k:String(x.k||'').slice(0,12),t:String(x.t).slice(0,120)}:null;});
-  if(out.filter(Boolean).length>=6){S.data=out;S.mode='ai';setPanel();return;}
- }catch(e){}
- if(tok!==S.tok)return;S.data=null;S.mode='q';setPanel();}
+function qPrompt(T){return '「'+T+'」というテーマが、次の'+N+'個の分野で、それぞれ実際にどう使われている・どう関わっているかを、日本語で説明してください。JSONだけを出力(前置き・コードブロック不要)。形式:{"items":[{"f":"分野名","k":"その分野での具体的な名前(8字以内)","t":"その分野ならではの説明(70字以内。中学生にもわかる言葉で)","d":["具体例の名前と、ひとことの説明(30字以内)","...","...","..."]}]}。dには、その分野で実際に使われている、具体的なものや仕組みや、できごとを、名前をあげて、4個書きます。分野は、次の名前のとおりに、この順で'+N+'個ぜんぶ:'+F.map(x=>x[0]+'('+x[2]+')').join('、')+'。'+EXM+'分野ごとに、ちがう内容にすること(どの分野にも通じる同じ説明を、くり返さない)。分野そのものの一般的な解説は、書かない。まちがいのない、確かなことだけを書くこと。つながりが弱い分野は、確かな範囲で、「直接の関係は小さいですが、…」の形で書く。';}
+function parseItems(txt){const out={};let arr=null;
+ try{const mm=String(txt).match(/\{[\s\S]*\}/);const j=JSON.parse(mm[0]);arr=j.items;}catch(e){}
+ if(!arr){arr=[];(String(txt).match(/\{[^{}]*"f"\s*:[^{}]*?(?:\[[^\]]*\])?[^{}]*\}/g)||[]).forEach(x=>{try{arr.push(JSON.parse(x));}catch(e){}});}
+ (arr||[]).forEach(x=>{if(x&&x.f)out[String(x.f).trim()]=x;});
+ return F.map(f=>{const x=out[f[0]];if(!x||!x.t)return null;const dd=Array.isArray(x.d)?x.d.map(v=>String(v).trim().slice(0,60)).filter(Boolean).slice(0,6):[];return{k:String(x.k||'').slice(0,12),t:String(x.t).slice(0,140),d:dd};});}
+async function fetchData(T,tok){S.err='';
+ try{const txt=await askQ(qPrompt(T),tok);if(tok!==S.tok)return;const o=parseItems(txt);
+  if(o.filter(Boolean).length>=6){S.data=o;S.mode='ai';S.wait=false;setPanel();return;}
+  S.err='AIの返事を、うまく読みとれませんでした。';}
+ catch(e){if(tok!==S.tok)return;S.err=(e&&e.text)||'AIにつながれませんでした。';}
+ S.data=null;S.mode='q';S.wait=false;setPanel();}
 function start(v){const T=String(v||'').trim().slice(0,30);if(!T){inp.focus();return;}
- S.theme=T;S.sel=-1;S.data=null;S.det={};playIntro();S.mode='load';S.tok++;S.t0=performance.now()-(S.reduce?5000:0);setPanel();try{inp.blur();}catch(e){}
+ S.theme=T;S.sel=-1;S.data=null;S.det={};S.wait=false;S.err='';playIntro();S.mode='load';S.tok++;S.t0=performance.now()-(S.reduce?5000:0);setPanel();try{inp.blur();}catch(e){}
  fetchData(T,S.tok);}
 function dline(a,b,p,col,al,wd){if(p<=0)return;cx.strokeStyle=col;cx.globalAlpha=al;cx.lineWidth=wd;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(a[0]+(b[0]-a[0])*p,a[1]+(b[1]-a[1])*p);cx.stroke();cx.globalAlpha=1;}
 function frame(now){raf=requestAnimationFrame(frame);if(!root||root.hidden)return;
