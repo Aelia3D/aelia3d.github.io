@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="NdiJigi06xS-IfwN8_GyZt2ptgpLcFLjbETBxHjfcAo">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CVrzsVXjRCbJqNgZLP+u8Y/+C+E/ZArq5KqvzrqSKjQ=' 'sha256-TPNNgpGv16ZNzoqjLsQOAV0RH+uCryWt7x9ZyKIedLI=' 'sha256-Z5SUCXY5cJag5McgPTgxR2C+uaaMiG1cqGDQBXl+NpI=' 'sha256-kJlca9odLG8u41f2MXFCaFauwj4/o6PWGJhueMNmk/g='; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob: https: wss: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CVrzsVXjRCbJqNgZLP+u8Y/+C+E/ZArq5KqvzrqSKjQ=' 'sha256-/hAxpk9TGPTvr9c8vxy2GI/Q5KfcnD02jqMUaYJ1MIQ=' 'sha256-Z5SUCXY5cJag5McgPTgxR2C+uaaMiG1cqGDQBXl+NpI=' 'sha256-kJlca9odLG8u41f2MXFCaFauwj4/o6PWGJhueMNmk/g='; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob: https: wss: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src data:">
 <meta name="referrer" content="no-referrer">
 <script>
 (function(){'use strict';
@@ -6344,11 +6344,11 @@ function audio(){try{if(!AC){const A=window.AudioContext||window.webkitAudioCont
 function tone(ac,out,t,f,dur,vol,type,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+0.05);}
 function playIntro(){if(mute||S.reduce)return;const ac=audio();if(!ac)return;
  try{if(MG){MG.gain.cancelScheduledValues(ac.currentTime);MG.gain.setValueAtTime(0,ac.currentTime);}
- MG=ac.createGain();MG.gain.value=0.55;MG.connect(ac.destination);const t0=ac.currentTime+0.03;
- tone(ac,MG,t0,180,0.7,0.07,'sine',520);
- for(let i=0;i<N;i++){const t=t0+0.5+i*0.085+0.18;tone(ac,MG,t,SC[i],0.28,0.05,'sine');tone(ac,MG,t,SC[i]*2,0.12,0.012,'triangle');}
- for(let j=0;j<N;j++){tone(ac,MG,t0+2.4+j*0.11+0.1,SC[(j*5)%N]*1,0.12,0.018,'triangle');}
- [1568,2093,2637].forEach((f,k)=>tone(ac,MG,t0+4.15+k*0.09,f,0.7,0.03,'sine'));}catch(e){}}
+ MG=ac.createGain();MG.gain.value=1;const cp=ac.createDynamicsCompressor();MG.connect(cp);cp.connect(ac.destination);const t0=ac.currentTime+0.03;
+ tone(ac,MG,t0,180,0.7,0.22,'sine',520);
+ for(let i=0;i<N;i++){const t=t0+0.5+i*0.085+0.18;tone(ac,MG,t,SC[i],0.3,0.17,'sine');tone(ac,MG,t,SC[i]*2,0.14,0.05,'triangle');}
+ for(let j=0;j<N;j++){tone(ac,MG,t0+2.4+j*0.11+0.1,SC[(j*5)%N]*1,0.12,0.06,'triangle');}
+ [1568,2093,2637].forEach((f,k)=>tone(ac,MG,t0+4.15+k*0.09,f,0.7,0.1,'sine'));}catch(e){}}
 const S={theme:'',t0:0,data:null,mode:'idle',sel:-1,hov:-1,tok:0,geo:null,reduce:false,det:{}};
 const CSS=`
 #aering{position:fixed;inset:0;z-index:99996;display:flex;flex-direction:column;color:#e8f0ff;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:radial-gradient(900px 600px at 50% 40%,#1b2a5a 0%,#0d1430 60%,#070b1c 100%);touch-action:manipulation}
