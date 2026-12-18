@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="NdiJigi06xS-IfwN8_GyZt2ptgpLcFLjbETBxHjfcAo">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CVrzsVXjRCbJqNgZLP+u8Y/+C+E/ZArq5KqvzrqSKjQ=' 'sha256-fCeeqhVeHvorD9YvU3/IgAznTQV5quHCkvwJlMHJquc=' 'sha256-Z5SUCXY5cJag5McgPTgxR2C+uaaMiG1cqGDQBXl+NpI=' 'sha256-kJlca9odLG8u41f2MXFCaFauwj4/o6PWGJhueMNmk/g='; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob: https: wss: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CVrzsVXjRCbJqNgZLP+u8Y/+C+E/ZArq5KqvzrqSKjQ=' 'sha256-GQekkn2gC2o91zUGVe7qcOgHDBvn278LUre1M3gjWDU=' 'sha256-Z5SUCXY5cJag5McgPTgxR2C+uaaMiG1cqGDQBXl+NpI=' 'sha256-kJlca9odLG8u41f2MXFCaFauwj4/o6PWGJhueMNmk/g='; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob: https: wss: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src data:">
 <meta name="referrer" content="no-referrer">
 <script>
 (function(){'use strict';
@@ -6347,6 +6347,7 @@ const KB0={"kb":{"水":[["水は、氷・水・水蒸気に姿を変え、比熱
 function fb(T){return F.map((f,i)=>({k:'',t:'「'+T+'」を'+f[0]+'の目で見ると? '+f[3],d:[]}));}
 function kbLookup(T){const n=String(T).normalize('NFKC').trim().toLowerCase();for(const k in KB0.kb){if(n===k||(KB0.al[k]||[]).indexOf(n)>=0)return KB0.kb[k].map(x=>({k:'',t:x[0],d:x[1].split('|')}));}return null;}
 function qShort(T){return '「'+T+'」が、次の分野で、実際にどう使われているかを、日本語のJSONだけで答えて。形式:{"items":[{"f":"分野名","t":"30字以内の説明","d":["具体例の名前","具体例の名前"]}]} 分野:'+F.map(x=>x[0]).join('、')+'。分野ごとにちがう具体例を、名前をあげて。確かなことだけ。';}
+function oPrompt(T,i){return '「'+T+'」と「'+F[i][0]+'」のつながりを、中学生にもわかる日本語で、簡潔に説明して。「## 見出し」で始まる節を3つ。各節は2文まで。実際にある具体例を、名前をあげて。「'+T+'」の話だけを書く。確かなことだけ。';}
 function dShort(T,i){return '「'+T+'」について、「'+F[i][0]+'」の面から、具体例を名前をあげて、くわしく説明して。「## 見出し」で始まる節を4つ。「'+T+'」の話だけを書く。確かなことだけ。';}
 async function getAI(prompt){
  const clean=t=>String(t||'').replace(/<think>[\s\S]*?<\/think>/gi,'').replace(/\n+\s*-{3,}\s*\n+[\s\S]*(Pollinations|Sponsor)[\s\S]*$/i,'').trim();
@@ -6374,7 +6375,7 @@ function askQ(prompt,tok,alt){const run=async()=>{let pr=prompt,stage=0;for(let 
 function getDet(i){const k=S.theme+'|'+i;return S.det[k]||(S.det[k]={ai:'idle',err:''});}
 function loadDet(i){const d=getDet(i),tok=S.tok,T=S.theme,again=()=>{if(tok===S.tok&&S.sel===i&&S.theme===T)setPanel();};
  if(d.ai!=='idle')return;d.ai='load';
- askQ(detailPrompt(T,i),tok,dShort(T,i)).then(t=>{const x=String(t||'').trim();if(x.length>20)d.ai=x;else{d.ai='fail';d.err='うまく答えられませんでした。';}},e=>{d.ai='fail';d.err=(e&&e.text)||'AIにつながれませんでした。';}).then(again);}
+ askQ(S.mode==='od'?oPrompt(T,i):detailPrompt(T,i),tok,S.mode==='od'?oPrompt(T,i):dShort(T,i)).then(t=>{const x=String(t||'').trim();if(x.length>20)d.ai=x;else{d.ai='fail';d.err='うまく答えられませんでした。';}},e=>{d.ai='fail';d.err=(e&&e.text)||'AIにつながれませんでした。';}).then(again);}
 function fillDetail(dt,i){const d=getDet(i),T=S.theme,f=F[i],D=S.data&&S.data[i];
  const ln=(txt,cls)=>{const e=document.createElement('div');e.className=cls||'ld';e.textContent=txt;dt.appendChild(e);return e;};
  const btn=(x,txt)=>{const b=document.createElement('button');b.dataset.x=x;b.textContent=txt;dt.appendChild(b);};
@@ -6382,8 +6383,8 @@ function fillDetail(dt,i){const d=getDet(i),T=S.theme,f=F[i],D=S.data&&S.data[i]
  hd(S.mode==='kb'?'この分野での「'+T+'」':S.mode==='ai'?'AIの回答':'この分野での見方');
  if(D){const p=document.createElement('p');p.textContent=D.t;dt.appendChild(p);
   if(D.d&&D.d.length){const ul=document.createElement('ul');D.d.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li);});dt.appendChild(ul);}
-  ln(S.mode==='kb'?'アプリに入っている説明です。もっとくわしく知りたいときは、下のボタンでAIに聞けます。':S.mode==='ai'?'AIが作った説明です。まちがいがあるかもしれないので、大事なことは、本や先生で確かめてください。':S.mode==='fb'?'AIにつながれなかったため、考え方のひな形を出しています。':'いまは考え方のひな形です。AIの説明ができると、自動で入れかわります。','nt');
-  if(S.mode==='fb'){btn('again','もう一度AIに聞く');}else if(S.mode==='load'){}else if(d.ai==='idle')btn('more',S.mode==='kb'?'もっとくわしく(AIに聞く)':'もっとくわしくAIに聞く');
+  ln(S.mode==='kb'?'アプリに入っている説明です。もっとくわしく知りたいときは、下のボタンでAIに聞けます。':S.mode==='ai'?'AIが作った説明です。まちがいがあるかもしれないので、大事なことは、本や先生で確かめてください。':S.mode==='od'?'この分野について、AIが説明を作ります。':S.mode==='fb'?'AIにつながれなかったため、考え方のひな形を出しています。':'いまは考え方のひな形です。AIの説明ができると、自動で入れかわります。','nt');
+  if(S.mode==='fb'){btn('again','もう一度AIに聞く');}else if(S.mode==='load'){}else if(d.ai==='idle'&&S.mode==='od'){loadDet(i);ln('AIが、この分野の説明を作っています…');}else if(d.ai==='idle')btn('more',S.mode==='kb'?'もっとくわしく(AIに聞く)':'もっとくわしくAIに聞く');
   else if(d.ai==='load')ln('AIが、もっとくわしい説明を作っています…'+(S.wait?'(混み合っているので、少し待っています)':''));
   else if(d.ai==='fail'){ln(d.err||'くわしい説明を作れませんでした。');btn('retry','もう一度聞く');}
   else{hd('くわしい説明');const a=document.createElement('div');try{AeliaTools.render(d.ai,a);}catch(e){a.textContent=d.ai;}dt.appendChild(a);}}
@@ -6396,7 +6397,7 @@ function setPanel(){panel.textContent='';sheet.hidden=true;
  if(S.mode==='idle'){h.textContent='テーマを入れてみましょう';p.textContent='テーマを入れて「輪を広げる」を押すと、真ん中にテーマの輪が現れ、そこから16の分野の輪が広がって、線でつながります。輪をタップすると、そのつながりが読めます。';}
  else if(S.sel<0){h.textContent='「'+S.theme+'」の輪';
   p.textContent=S.mode==='load'?'分野とのつながりを、調べています…(輪は、先に広がります)':'まわりの輪は、「'+S.theme+'」とつながる16の分野です。輪をタップすると、つながりの説明が出ます。細い線は、分野どうしのおもなつながりです。';
-  if(S.mode==='q'||S.mode==='fb'||S.mode==='ai'||S.mode==='kb'){const n=document.createElement('div');n.className='nt';n.textContent=S.mode==='kb'?'この説明は、アプリに入っている内容です(AIは使っていません)。':S.mode==='ai'?'つながりの説明は、AIが作りました。まちがいがあるかもしれないので、大事なことは本や先生で確かめてください。':'説明を作れなかったので、考えるための「問い」を出しています(ネットワークやAIが使えると、説明が出ます)。';p.appendChild(n);}}
+  if(S.mode==='q'||S.mode==='od'||S.mode==='fb'||S.mode==='ai'||S.mode==='kb'){const n=document.createElement('div');n.className='nt';n.textContent=S.mode==='od'?'輪をタップすると、その分野について、AIが説明を作ります(1つずつ作るので、はやく出ます)。':S.mode==='kb'?'この説明は、アプリに入っている内容です(AIは使っていません)。':S.mode==='ai'?'つながりの説明は、AIが作りました。まちがいがあるかもしれないので、大事なことは本や先生で確かめてください。':'説明を作れなかったので、考えるための「問い」を出しています(ネットワークやAIが使えると、説明が出ます)。';p.appendChild(n);}}
  else{const f=F[S.sel],d=S.data&&S.data[S.sel];h.textContent=S.theme+' × '+f[0];
   const k=document.createElement('span');k.className='k';k.style.background=COLOR[S.sel].replace('64%','42%');k.textContent=(d&&d.k)||f[2].split('・')[0];h.appendChild(k);
   const t=document.createElement('div');t.textContent=(d&&d.t)||(S.mode==='load'?'調べています…':'');if(t.textContent)p.appendChild(t);
@@ -6417,8 +6418,8 @@ async function fetchData(T,tok){S.err='';
  catch(e){if(tok!==S.tok)return;S.err=(e&&e.text)||'AIにつながれませんでした。';}
  S.data=fb(T);S.mode='fb';S.wait=false;setPanel();}
 function start(v){const T=String(v||'').trim().slice(0,30);if(!T){inp.focus();return;}
- S.theme=T;S.sel=-1;S.data=kbLookup(T)||fb(T);S.det={};S.wait=false;S.err='';playIntro();S.mode=kbLookup(T)?'kb':'load';S.tok++;S.t0=performance.now()-(S.reduce?5000:0);setPanel();try{inp.blur();}catch(e){}
- if(S.mode==='kb')return;fetchData(T,S.tok);}
+ S.theme=T;S.sel=-1;S.data=kbLookup(T)||fb(T);S.det={};S.wait=false;S.err='';playIntro();S.mode=kbLookup(T)?'kb':'od';S.tok++;S.t0=performance.now()-(S.reduce?5000:0);setPanel();try{inp.blur();}catch(e){}
+ return;}
 function dline(a,b,p,col,al,wd){if(p<=0)return;cx.strokeStyle=col;cx.globalAlpha=al;cx.lineWidth=wd;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(a[0]+(b[0]-a[0])*p,a[1]+(b[1]-a[1])*p);cx.stroke();cx.globalAlpha=1;}
 function frame(now){raf=requestAnimationFrame(frame);if(!root||root.hidden)return;
  const g=geo(),c=cx;c.clearRect(0,0,g.w,g.h);const T=S.mode==='idle'?-1:(now-S.t0)/1000;
