@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="NdiJigi06xS-IfwN8_GyZt2ptgpLcFLjbETBxHjfcAo">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CVrzsVXjRCbJqNgZLP+u8Y/+C+E/ZArq5KqvzrqSKjQ=' 'sha256-U5qP+gReHXekFtjcg84WNZrdM4gf6u+fC7R5wQfzQ34=' 'sha256-Z5SUCXY5cJag5McgPTgxR2C+uaaMiG1cqGDQBXl+NpI=' 'sha256-kJlca9odLG8u41f2MXFCaFauwj4/o6PWGJhueMNmk/g='; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob: https: wss: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CVrzsVXjRCbJqNgZLP+u8Y/+C+E/ZArq5KqvzrqSKjQ=' 'sha256-jP6bf2JdcZmLP6BlMZlWQcMY8jfZ6kS+zbQP49iBgJc=' 'sha256-Z5SUCXY5cJag5McgPTgxR2C+uaaMiG1cqGDQBXl+NpI=' 'sha256-kJlca9odLG8u41f2MXFCaFauwj4/o6PWGJhueMNmk/g='; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob: https: wss: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src data:">
 <meta name="referrer" content="no-referrer">
 <script>
 (function(){'use strict';
@@ -2987,7 +2987,8 @@ const MARKS={ // marks used by the app itself (home screen, buttons)
  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
  slides:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>',
  explain:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
- web:'<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="18" r="2"/><path d="M10 10L6.5 6.5M14 10.5l3.5-3M10 14l-3.5 3.5M14 14l3.5 3"/>',
+ ring:'<circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="4.2" r="1.8"/><circle cx="19" cy="16" r="1.8"/><circle cx="5" cy="16" r="1.8"/><path d="M12 9.4V6M14.3 13.3l3.2 1.9M9.7 13.3l-3.2 1.9"/>',
+ web:'<circle cx="12" cy="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="18" r="2"/><path d="M10 10L6.5 6.5M14 10.5l3.5-3M10 14l-3.5 3.5M14 14l3.5 3"/>',
  lab:'<path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/>',
  code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13"/>',
  film:'<rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 3v18M17 3v18M2 9h5M17 9h5M2 15h5M17 15h5"/>',
@@ -6253,6 +6254,7 @@ const S=[
 ['AIせんせい(黒板のAI)','AI 先生 せんせい チャット 質問 聞く APIキー AI設定 Gemini 計算 図形 半径 立方体',['メニューの「AI」を押すと、AIせんせいが開きます。わからないことを、文章で聞けます。','AIの設定をしなくても、計算(例: 3×3×3は?)と、図形(例: 半径3の球、1辺4の立方体、底辺6高さ4の三角)は答えられます。','もっと自由に聞きたいときは、メニューの「AI設定」で、ご自身のAPIキーを入れます。キーは、この端末の中にだけ保存されます。','AIの回答は、かならず正しいとは限りません。個人情報や大切な情報は、入力しないでください。']],
 ['解説AI','解説 AI 文章 図 数式 身近な例 説明 わからない 調べる',['ホームの「解説AI」で開きます。知りたいことを入れて「解説して」を押すと、文・図・数式・身近な例など、好きな形で解説します。','上のバーの「AI設定」で設定を、「単語マップ」で単語マップを、開けます。']],
 ['単語マップ','単語 マップ 言葉 関連 つながる 連想 ことば',['ホームの「単語マップ」で開きます。言葉を入れると、関連する言葉が、つながって出てきます。']],
+['テーマの輪','テーマ 輪 分野 つながり 化学 歴史 天文学 地球惑星科学 物理 生物 数学 マップ 線 結ぶ 学際 AI',['ホームの「テーマの輪」で開きます。テーマ(水・光・時間など、何でも)を入れて「輪を広げる」を押すと、真ん中にテーマの輪が現れ、そのまわりに、物理学・化学・生物学・天文学・地球惑星科学・数学・歴史・地理・経済・社会・言語・美術・音楽・哲学・工学・医学の、16の分野の輪が広がって、線でつながります。','・輪(分野)をタップすると、そのテーマと分野の、つながりの説明が下に出ます。','・説明は、AIが作ります。まちがいがあるかもしれないので、大事なことは、本や先生で確かめてください。AIが使えないときは、考えるための「問い」が出ます。']],
 ['スライドを作る','スライド プレゼン 発表 資料 作品 動き アニメーション',['ホームの「スライドを作る」で開きます。動きのあるスライドを、自由に作れます。みんなの作品も見られます。','黒板のメニューにも、「スライド」のボタンがあります。']],
 ['視覚化体験(全体の使い方)','視覚化 体験 実験 シミュレーション 学ぼう 比較 理論値 AIに聞く タブ 理科 学習',['ホームの「視覚化体験」で開きます。上のタブで、テーマを切りかえます。','・学ぼう: その画面の、ポイント・クイズ・実験ミッションが出ます。','・実験と理論の比較: 実験値と理論値を比べられます。','・この画面のAIに聞く: いま見ている画面について、質問できます。','・閉じる: 視覚化体験を閉じます。']],
 ['回路(電気回路)','回路 電気 電池 豆電球 抵抗 LED ショート 自作 直列 並列 オームの法則 電流計 モーター ヒューズ コンデンサ コイル 交流 充電',['電池や豆電球などをつないで、電気の流れを見ます。LEDは、電流が流れると光り、抵抗が大きいと暗くなります。','「自作する」で、自由に回路を作れます。部品は、導線・電池・豆電球・抵抗・LED・ダイオード・スイッチ・モーター・ヒューズ・コンデンサ・コイル・交流電源・電流計・電圧計です。電圧や抵抗の値は自由に決められ、ボードは3段階の大きさから選べます。コンデンサ・コイル・交流電源は、時間とともに変わる様子を、リアルタイムで見られます。ショートする回路は「ショートしました」、できない回路は「できません」と表示し、理由の解説も出ます。']],
@@ -6311,6 +6313,153 @@ function close(){if(el)el.hidden=true;}
 return{open,close};
 })();
 
+/* ================= 分野の輪(テーマ → 16分野への つながり) ================= */
+const AeliaRings=(function(){
+'use strict';
+const F=[
+ ['物理学','物','力・エネルギー・運動・光・熱・電気','力・エネルギー・運動・光や熱は、どう関わるでしょう?'],
+ ['化学','化','物質・原子・分子・反応','どんな物質・原子・反応が関わっているでしょう?'],
+ ['生物学','生','生き物・細胞・進化・生態系','生き物のからだや暮らしと、どうつながるでしょう?'],
+ ['天文学','天','宇宙・星・銀河・太陽系','宇宙や天体と、どんなつながりがあるでしょう?'],
+ ['地球惑星科学','惑','地球の大気・海・大地・ほかの惑星','地球の大気・海・大地や、ほかの惑星と、どうつながるでしょう?'],
+ ['数学','数','数・形・割合・規則性','数・形・割合・規則性で表すと、どうなるでしょう?'],
+ ['歴史','史','人類の歴史・文明・できごと','人類の歴史の中で、いつ、どう関わってきたでしょう?'],
+ ['地理','地','場所・地域・気候・暮らしのちがい','どの場所・地域で、どんなちがいがあるでしょう?'],
+ ['経済','経','お金・仕事・売り買い・産業','お金・仕事・売り買いと、どう関わるでしょう?'],
+ ['社会・政治','社','社会のしくみ・法律・政治・人々の暮らし','社会のしくみ・法律・人々の暮らしと、どう関わるでしょう?'],
+ ['言語・文学','文','ことば・ことわざ・物語・詩','ことば・ことわざ・物語の中で、どう使われるでしょう?'],
+ ['美術','美','絵・彫刻・色・形の表現','絵や形・色の表現で、どう表されてきたでしょう?'],
+ ['音楽','音','音・リズム・歌・楽器','音・リズム・歌の中で、どう表れるでしょう?'],
+ ['哲学・宗教','哲','ものの考え方・「それは何か」という問い・信仰','「それは何か」と問うと、どんな考え方があるでしょう?'],
+ ['工学・技術','工','道具・機械・ものづくり・情報技術','道具・機械・ものづくりに、どう使われるでしょう?'],
+ ['医学・健康','医','人のからだ・病気・健康・食べ物','人のからだや健康と、どう関わるでしょう?']];
+const N=F.length;
+const COLOR=F.map((_,i)=>'hsl('+Math.round(i*360/N+8)+',78%,64%)');
+/* 分野どうしの、おもなつながり(うすい線) */
+const X=[[0,1],[0,3],[0,5],[0,14],[0,12],[1,2],[1,4],[1,15],[2,4],[2,15],[3,4],[3,5],[4,7],[6,7],[6,9],[6,13],[8,9],[8,14],[7,8],[10,13],[10,11],[11,12],[5,13],[14,15],[9,13],[6,10]];
+const EG=['水','光','時間','音','火','月','海','色'];
+let root=null,cv=null,cx=null,panel=null,inp=null,raf=0;
+const S={theme:'',t0:0,data:null,mode:'idle',sel:-1,hov:-1,tok:0,geo:null,reduce:false};
+const CSS=`
+#aering{position:fixed;inset:0;z-index:99996;display:flex;flex-direction:column;color:#e8f0ff;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:radial-gradient(900px 600px at 50% 40%,#1b2a5a 0%,#0d1430 60%,#070b1c 100%);touch-action:manipulation}
+#aering[hidden]{display:none!important}
+#aering button,#aering input{font:inherit;margin:0;width:auto}
+#aering .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;flex-wrap:wrap}
+#aering .bar h2{margin:0;font-size:17px;font-weight:700;flex:1;letter-spacing:normal;color:#e8f0ff;min-width:120px}
+#aering .b{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#e8f0ff;border-radius:12px;padding:7px 13px;font-size:13.5px;cursor:pointer}
+#aering .b:hover{background:rgba(255,255,255,.18)}
+#aering .go{background:linear-gradient(120deg,#ffb36b,#ff7fa8);border-color:transparent;color:#3a1020;font-weight:700}
+#aering .in{display:flex;gap:8px;padding:0 12px 8px;flex-wrap:wrap}
+#aering .in input{flex:1 1 200px;min-width:0;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;padding:9px 12px;font-size:16px}
+#aering .in input::placeholder{color:rgba(255,255,255,.5)}
+#aering .eg{display:flex;gap:6px;padding:0 12px 6px;flex-wrap:wrap;align-items:center;font-size:12px;opacity:.85}
+#aering .eg .b{padding:4px 10px;font-size:12.5px}
+#aering .st{flex:1;min-height:160px;position:relative}
+#aering canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#aering .pn{max-height:34vh;overflow:auto;background:rgba(255,255,255,.96);color:#26343a;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));border-radius:18px 18px 0 0;font-size:14px;line-height:1.7}
+#aering .pn h3{margin:0 0 4px;font-size:16px;letter-spacing:normal;color:#26343a}
+#aering .pn .k{display:inline-block;font-size:12px;font-weight:700;padding:1px 10px;border-radius:999px;color:#fff;margin-left:6px;vertical-align:middle}
+#aering .pn .q{margin-top:4px;color:#516070;font-size:13px}
+#aering .pn .nt{margin-top:6px;font-size:11.5px;color:#8a94a0}
+`;
+const ease={out:u=>1-Math.pow(1-u,3),back:u=>{const c=1.70158+1;return 1+c*Math.pow(u-1,3)+1.70158*Math.pow(u-1,2);}};
+const cl=(u,a=0,b=1)=>Math.max(a,Math.min(b,u));
+function build(){
+ const st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
+ root=document.createElement('div');root.id='aering';root.hidden=true;
+ root.innerHTML='<div class="bar"><h2>テーマの輪</h2><button class="b" data-x="close">ホームへ</button></div>'
+  +'<div class="in"><input type="text" id="aering-q" maxlength="30" placeholder="テーマを入れる(例:水、光、時間、鉄…)" autocomplete="off"><button class="b go" data-x="go">輪を広げる</button></div>'
+  +'<div class="eg"><span>例:</span>'+EG.map(t=>'<button class="b" data-eg="'+t+'">'+t+'</button>').join('')+'</div>'
+  +'<div class="st"><canvas></canvas></div><div class="pn"></div>';
+ document.body.appendChild(root);
+ cv=root.querySelector('canvas');cx=cv.getContext('2d');panel=root.querySelector('.pn');inp=root.querySelector('input');
+ cv.style.touchAction='manipulation';
+ root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.x==='close')close();else if(b.dataset.x==='go')start(inp.value);else if(b.dataset.eg){inp.value=b.dataset.eg;start(b.dataset.eg);}});
+ inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();start(inp.value);}});
+ cv.addEventListener('pointerdown',e=>{const i=hit(e);S.sel=i;setPanel();});
+ cv.addEventListener('pointermove',e=>{S.hov=hit(e);cv.style.cursor=S.hov>=-1&&S.hov!==-2?'pointer':'default';});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root&&!root.hidden)close();});
+ try{S.reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+ setPanel();
+}
+function geo(){const r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+ const w=Math.max(100,r.width),h=Math.max(100,r.height);
+ if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+ cx.setTransform(dpr,0,0,dpr,0,0);
+ const m=Math.min(w,h),rN=cl(m*0.052,15,27),R=Math.min(w/2-40,h/2-rN-30,m*0.47),rC=cl(m*0.1,30,56);
+ const P=[];for(let i=0;i<N;i++){const a=-Math.PI/2+i*2*Math.PI/N,f=i%2?0.74:1;P.push([w/2+Math.cos(a)*R*f*(w>h?1.12:1),h/2+Math.sin(a)*R*f]);}
+ S.geo={w,h,cx:w/2,cy:h/2,rN,rC,P};return S.geo;}
+function hit(e){const g=S.geo;if(!g)return -2;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ if(Math.hypot(x-g.cx,y-g.cy)<=g.rC+6)return -1;
+ let best=-2,bd=1e9;for(let i=0;i<N;i++){const d=Math.hypot(x-g.P[i][0],y-g.P[i][1]);if(d<=g.rN+10&&d<bd){bd=d;best=i;}}return best;}
+function setPanel(){panel.textContent='';
+ const h=document.createElement('h3'),p=document.createElement('div');
+ if(S.mode==='idle'){h.textContent='テーマを入れてみましょう';p.textContent='テーマを入れて「輪を広げる」を押すと、真ん中にテーマの輪が現れ、そこから16の分野の輪が広がって、線でつながります。輪をタップすると、そのつながりが読めます。';}
+ else if(S.sel<0){h.textContent='「'+S.theme+'」の輪';
+  p.textContent=S.mode==='load'?'分野とのつながりを、調べています…(輪は、先に広がります)':'まわりの輪は、「'+S.theme+'」とつながる16の分野です。輪をタップすると、つながりの説明が出ます。細い線は、分野どうしのおもなつながりです。';
+  if(S.mode==='q'||S.mode==='ai'){const n=document.createElement('div');n.className='nt';n.textContent=S.mode==='ai'?'つながりの説明は、AIが作りました。まちがいがあるかもしれないので、大事なことは本や先生で確かめてください。':'説明を作れなかったので、考えるための「問い」を出しています(ネットワークやAIが使えると、説明が出ます)。';p.appendChild(n);}}
+ else{const f=F[S.sel],d=S.data&&S.data[S.sel];h.textContent=S.theme+' × '+f[0];
+  const k=document.createElement('span');k.className='k';k.style.background=COLOR[S.sel].replace('64%','42%');k.textContent=(d&&d.k)||f[2].split('・')[0];h.appendChild(k);
+  const t=document.createElement('div');t.textContent=S.mode==='load'?'調べています…':(d&&d.t)||'';if(t.textContent)p.appendChild(t);
+  const q=document.createElement('div');q.className='q';q.textContent='考えてみよう: 「'+S.theme+'」を'+f[0]+'の目で見ると? '+f[3];p.appendChild(q);
+  if(S.mode==='ai'){const n=document.createElement('div');n.className='nt';n.textContent='AIが作った説明です。まちがいがあるかもしれません。';p.appendChild(n);}}
+ panel.appendChild(h);panel.appendChild(p);}
+function qPrompt(T){return '「'+T+'」というテーマが、次の'+N+'個の分野と、どうつながるかを、日本語で説明してください。JSONだけを出力(前置き・コードブロック不要)。形式:{"items":[{"f":"分野名","k":"つながりのキーワード(8字以内)","t":"つながりの説明(60字以内。中学生にもわかる言葉で)"}]}。分野は、次の名前のとおりに、この順で'+N+'個ぜんぶ:'+F.map(x=>x[0]+'('+x[2]+')').join('、')+'。まちがいのない、確かなことだけを書くこと。つながりが弱い分野も、確かな範囲で、「直接の関係は小さいですが、…」の形で書く。';}
+async function fetchData(T,tok){
+ try{const txt=await AeliaTools.ask(qPrompt(T));if(tok!==S.tok)return;
+  const m=String(txt).match(/\{[\s\S]*\}/);const j=JSON.parse(m[0]);const by={};(j.items||[]).forEach(x=>{if(x&&x.f)by[String(x.f).trim()]=x;});
+  const out=F.map(f=>{const x=by[f[0]];return x&&x.t?{k:String(x.k||'').slice(0,12),t:String(x.t).slice(0,120)}:null;});
+  if(out.filter(Boolean).length>=6){S.data=out;S.mode='ai';setPanel();return;}
+ }catch(e){}
+ if(tok!==S.tok)return;S.data=null;S.mode='q';setPanel();}
+function start(v){const T=String(v||'').trim().slice(0,30);if(!T){inp.focus();return;}
+ S.theme=T;S.sel=-1;S.data=null;S.mode='load';S.tok++;S.t0=performance.now()-(S.reduce?5000:0);setPanel();try{inp.blur();}catch(e){}
+ fetchData(T,S.tok);}
+function dline(a,b,p,col,al,wd){if(p<=0)return;cx.strokeStyle=col;cx.globalAlpha=al;cx.lineWidth=wd;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(a[0]+(b[0]-a[0])*p,a[1]+(b[1]-a[1])*p);cx.stroke();cx.globalAlpha=1;}
+function frame(now){raf=requestAnimationFrame(frame);if(!root||root.hidden)return;
+ const g=geo(),c=cx;c.clearRect(0,0,g.w,g.h);const T=S.mode==='idle'?-1:(now-S.t0)/1000;
+ const wob=T>2.7?1:0,ts=now/1000;
+ const pos=i=>[g.P[i][0]+wob*Math.sin(ts*0.9+i*1.7)*3,g.P[i][1]+wob*Math.cos(ts*0.8+i*1.3)*3];
+ c.lineCap='round';
+ if(S.mode==='idle'){ // 待機: うすい輪が、ゆっくり脈打つ
+  for(let k=0;k<3;k++){const u=((ts*0.25+k/3)%1);c.strokeStyle='rgba(160,190,255,'+(0.35*(1-u))+')';c.lineWidth=2;c.beginPath();c.arc(g.cx,g.cy,g.rC+u*Math.min(g.w,g.h)*0.36,0,7);c.stroke();}
+  c.fillStyle='rgba(160,190,255,.12)';c.strokeStyle='rgba(180,205,255,.7)';c.lineWidth=2.5;c.beginPath();c.arc(g.cx,g.cy,g.rC,0,7);c.fill();c.stroke();
+  c.fillStyle='rgba(232,240,255,.9)';c.font='700 15px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('テーマ',g.cx,g.cy);return;}
+ // 分野どうしの線(おそく出る)
+ X.forEach((e,j)=>{const v=cl((T-2.2-j*0.05)/0.7);if(v<=0)return;const A=pos(e[0]),B=pos(e[1]);
+  const gr=c.createLinearGradient(A[0],A[1],B[0],B[1]);gr.addColorStop(0,COLOR[e[0]]);gr.addColorStop(1,COLOR[e[1]]);
+  c.strokeStyle=gr;c.globalAlpha=0.28*ease.out(v)*((S.sel>=0&&(S.sel===e[0]||S.sel===e[1]))?2.2:1);c.lineWidth=1.3;c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(A[0]+(B[0]-A[0])*ease.out(v),A[1]+(B[1]-A[1])*ease.out(v));c.stroke();c.globalAlpha=1;});
+ // 中心 → 各分野 の線
+ const O=[g.cx,g.cy];
+ for(let i=0;i<N;i++){const ti=0.5+i*0.085,u=cl((T-ti)/0.7),e=ease.out(u);if(u<=0)continue;
+  const B=pos(i),cur=[O[0]+(B[0]-O[0])*e,O[1]+(B[1]-O[1])*e];const on=S.sel===i||S.hov===i;
+  c.strokeStyle=COLOR[i];c.shadowColor=COLOR[i];c.shadowBlur=on?14:6;dline(O,cur,1,COLOR[i],on?0.95:0.55,on?3:1.8);c.shadowBlur=0;
+  if(T>2.7){const d=((ts*0.32+i*0.137)%1);c.fillStyle='#fff';c.globalAlpha=0.8;c.beginPath();c.arc(O[0]+(B[0]-O[0])*d,O[1]+(B[1]-O[1])*d,2.2,0,7);c.fill();c.globalAlpha=1;}}
+ // 中心の輪
+ const p0=cl(T/0.8),rc=g.rC*ease.back(p0);
+ for(let k=0;k<3;k++){const u=cl((T-0.12*k)/1.3);if(u>0&&u<1){c.strokeStyle='rgba(255,255,255,'+(0.55*(1-u))+')';c.lineWidth=3;c.beginPath();c.arc(O[0],O[1],g.rC+u*Math.min(g.w,g.h)*0.42,0,7);c.stroke();}}
+ const pulse=T>1?1+0.03*Math.sin(ts*2.2):1;
+ c.shadowColor='#ffd9a0';c.shadowBlur=24*p0;c.fillStyle='rgba(255,236,205,'+(0.22*p0)+')';c.strokeStyle='#ffe3b3';c.lineWidth=3.5;c.beginPath();c.arc(O[0],O[1],rc*pulse,0,7);c.fill();c.stroke();c.shadowBlur=0;
+ if(p0<1){c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.arc(O[0],O[1],g.rC*1.0,-Math.PI/2,-Math.PI/2+Math.PI*2*p0);c.stroke();}
+ if(p0>0.5){const fa=cl((p0-0.5)*2);c.globalAlpha=fa;c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';
+  const th=S.theme.length>7?S.theme.slice(0,6)+'…':S.theme;const fs=Math.max(11,Math.min(g.rC*1.5/Math.max(2,th.length)*1.9,22));c.font='800 '+fs+'px system-ui,"Hiragino Sans","Noto Sans JP",sans-serif';c.fillText(th,O[0],O[1]);c.globalAlpha=1;}
+ // 分野の輪
+ for(let i=0;i<N;i++){const ti=0.5+i*0.085,u=cl((T-ti)/0.7);if(u<=0)continue;const e=ease.out(u),sc=ease.back(u);
+  const B=pos(i),p=[O[0]+(B[0]-O[0])*e,O[1]+(B[1]-O[1])*e],r=g.rN*sc*(S.sel===i||S.hov===i?1.18:1);
+  c.shadowColor=COLOR[i];c.shadowBlur=S.sel===i?22:10;c.fillStyle=S.sel===i?COLOR[i]:'rgba(14,22,52,.88)';c.strokeStyle=COLOR[i];c.lineWidth=S.sel===i?4:2.6;c.beginPath();c.arc(p[0],p[1],Math.max(0,r),0,7);c.fill();c.stroke();c.shadowBlur=0;
+  c.globalAlpha=cl(u*1.4);c.fillStyle=S.sel===i?'#10183a':'#fff';c.textAlign='center';c.textBaseline='middle';c.font='800 '+Math.round(g.rN*0.95)+'px system-ui,"Hiragino Sans","Noto Sans JP",sans-serif';c.fillText(F[i][1],p[0],p[1]+1);
+  c.font='600 '+(g.w<420?10.5:12)+'px system-ui,"Hiragino Sans","Noto Sans JP",sans-serif';c.fillStyle='#dbe6ff';const ly=p[1]+(p[1]>g.cy+2?r+11:-(r+10));c.fillText(F[i][0],p[0],ly);c.globalAlpha=1;
+  if(S.mode==='load'&&T>2.7){c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=2;const a=ts*3+i;c.beginPath();c.arc(p[0],p[1],g.rN+5,a,a+1.2);c.stroke();}}
+ // 選択中のキーワードを、線の途中に出す
+ if(S.sel>=0&&S.data&&S.data[S.sel]&&S.data[S.sel].k&&T>2){const B=pos(S.sel),mx=(O[0]+B[0])/2,my=(O[1]+B[1])/2,s=S.data[S.sel].k;
+  c.font='700 12px system-ui,"Hiragino Sans","Noto Sans JP",sans-serif';const w=c.measureText(s).width+14;c.fillStyle='rgba(255,255,255,.95)';c.beginPath();c.roundRect?c.roundRect(mx-w/2,my-11,w,22,11):c.rect(mx-w/2,my-11,w,22);c.fill();c.fillStyle='#26343a';c.textAlign='center';c.textBaseline='middle';c.fillText(s,mx,my);}
+}
+function open(){if(!root)build();root.hidden=false;if(!raf)raf=requestAnimationFrame(frame);}
+function close(){if(!root)return;root.hidden=true;S.tok++;try{AeliaHome.show();}catch(e){}}
+return{open,close};
+})();
+
 const AeliaHome=(function(){
   const APP_URL='https://aelia3d.github.io/';
   let el=null,api=null;
@@ -6346,6 +6495,7 @@ const AeliaHome=(function(){
    +'#aehome .ht.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}#aehome .ht.wide .aeic{margin:0}#aehome .ht.wide>b{flex:none}#aehome .ht.wide>span{flex:1}'
    +'#aehome>.hlp{position:fixed;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:3;margin:0;appearance:none;display:flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:700;padding:9px 14px 9px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.9);color:#2b3868;cursor:pointer;box-shadow:0 8px 20px rgba(60,80,150,.2)}#aehome>.hlp b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#4d5fa6;color:#fff;font-size:14px}'
    +'#aehome .mq{overflow:hidden;white-space:nowrap;width:min(640px,100%);text-align:left}#aehome .mq span{display:inline-block;padding-left:100%;animation:aemq 18s linear infinite;will-change:transform}@keyframes aemq{from{transform:translateX(0)}to{transform:translateX(-100%)}}@media(prefers-reduced-motion:reduce){#aehome .mq span{animation:none;padding-left:0}}'
+   +'@media(max-height:900px){#aehome .ht{padding:5px 12px}#aehome .ht.main{padding:8px 16px}#aehome .cube{margin:-14px 0}#aehome .hg{gap:6px}}'
    +'.tbtn[data-home]{order:-1}';
   function build(){
     const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -6357,6 +6507,7 @@ const AeliaHome=(function(){
      +'<button type="button" class="ht" data-h="slides">'+mk('slides')+'<b>スライドを作る</b><span>動きのあるスライド・みんなの作品も見られる</span></button>'
      +'<button type="button" class="ht" data-h="explain">'+mk('explain')+'<b>解説AI</b><span>文・図・数式・身近な例で、何でも解説</span></button>'
      +'<button type="button" class="ht" data-h="wmap">'+mk('web')+'<b>単語マップ</b><span>言葉を入れると、関連する言葉がつながる</span></button>'
+     +'<button type="button" class="ht" data-h="rings">'+mk('ring')+'<b>テーマの輪</b><span>テーマを入れると、あらゆる分野の輪が広がる</span></button>'
      +'<button type="button" class="ht" data-h="art">'+mk('spark')+'<b>美術</b><span>遠近法・光と影・色彩・構図を、線で見て学ぶ</span></button>'
      +'<button type="button" class="ht" data-h="movies">'+mk('film')+'<b>ムービー</b><span>動作方法・新機能をまとめて選べる</span></button>'
      +'<button type="button" class="ht" data-h="qr">'+mk('qr')+'<b>QRでつなぐ</b><span>ほかの端末と連動する</span></button>'
@@ -6447,6 +6598,7 @@ const AeliaHome=(function(){
       else if(k==='viz'){hide();AeliaViz.open();}
       else if(k==='help'){AeliaHelp.open();}
       else if(k==='art'){hide();AeliaArt.open();}
+      else if(k==='rings'){hide();AeliaRings.open();}
       else if(k==='explain'){hide();AeliaTools.explain();}
       else if(k==='wmap'){hide();AeliaTools.web();}
       else if(k==='movies'){el.querySelector('.mvpick:not(.qrp)').hidden=false;}
