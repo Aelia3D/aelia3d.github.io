@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="NdiJigi06xS-IfwN8_GyZt2ptgpLcFLjbETBxHjfcAo">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CVrzsVXjRCbJqNgZLP+u8Y/+C+E/ZArq5KqvzrqSKjQ=' 'sha256-jP6bf2JdcZmLP6BlMZlWQcMY8jfZ6kS+zbQP49iBgJc=' 'sha256-Z5SUCXY5cJag5McgPTgxR2C+uaaMiG1cqGDQBXl+NpI=' 'sha256-kJlca9odLG8u41f2MXFCaFauwj4/o6PWGJhueMNmk/g='; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob: https: wss: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CVrzsVXjRCbJqNgZLP+u8Y/+C+E/ZArq5KqvzrqSKjQ=' 'sha256-V//kH0LObVu0HQDZU85hFfIaCrpxLbV+j/hZleWumfU=' 'sha256-Z5SUCXY5cJag5McgPTgxR2C+uaaMiG1cqGDQBXl+NpI=' 'sha256-kJlca9odLG8u41f2MXFCaFauwj4/o6PWGJhueMNmk/g='; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob: https: wss: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src data:">
 <meta name="referrer" content="no-referrer">
 <script>
 (function(){'use strict';
@@ -6338,8 +6338,8 @@ const COLOR=F.map((_,i)=>'hsl('+Math.round(i*360/N+8)+',78%,64%)');
 /* 分野どうしの、おもなつながり(うすい線) */
 const X=[[0,1],[0,3],[0,5],[0,14],[0,12],[1,2],[1,4],[1,15],[2,4],[2,15],[3,4],[3,5],[4,7],[6,7],[6,9],[6,13],[8,9],[8,14],[7,8],[10,13],[10,11],[11,12],[5,13],[14,15],[9,13],[6,10]];
 const EG=['水','光','時間','音','火','月','海','色'];
-let root=null,cv=null,cx=null,panel=null,inp=null,raf=0;
-const S={theme:'',t0:0,data:null,mode:'idle',sel:-1,hov:-1,tok:0,geo:null,reduce:false};
+let root=null,cv=null,cx=null,panel=null,sheet=null,inp=null,raf=0;
+const S={theme:'',t0:0,data:null,mode:'idle',sel:-1,hov:-1,tok:0,geo:null,reduce:false,det:{}};
 const CSS=`
 #aering{position:fixed;inset:0;z-index:99996;display:flex;flex-direction:column;color:#e8f0ff;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:radial-gradient(900px 600px at 50% 40%,#1b2a5a 0%,#0d1430 60%,#070b1c 100%);touch-action:manipulation}
 #aering[hidden]{display:none!important}
@@ -6356,6 +6356,12 @@ const CSS=`
 #aering .eg .b{padding:4px 10px;font-size:12.5px}
 #aering .st{flex:1;min-height:160px;position:relative}
 #aering canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#aering .sh{position:absolute;left:0;right:0;bottom:0;max-height:68vh;overflow:auto;background:#fff;color:#26343a;border-radius:18px 18px 0 0;box-shadow:0 -12px 34px rgba(0,0,0,.45);padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));font-size:14px;line-height:1.7;z-index:3}#aering .sh[hidden]{display:none}#aering .shh{display:flex;align-items:center;gap:8px;padding:4px 0 6px}#aering .shh b{flex:1;font-size:16px}#aering .shh .b{color:#26343a;border-color:#cdd6e0;background:#f3f6fa}
+#aering .dt{margin-top:2px}
+#aering .dt h2,#aering .dt h3{font-size:15px;margin:12px 0 4px;color:#26343a;letter-spacing:normal}
+#aering .dt p{margin:4px 0}#aering .dt ul{margin:4px 0;padding-left:20px}
+#aering .dt .ld{color:#6a7686;font-size:13px}
+#aering .dt button{border:1px solid #cdd6e0;background:#fff;color:#26343a;border-radius:10px;padding:6px 12px;cursor:pointer;margin-top:6px}
 #aering .pn{max-height:34vh;overflow:auto;background:rgba(255,255,255,.96);color:#26343a;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));border-radius:18px 18px 0 0;font-size:14px;line-height:1.7}
 #aering .pn h3{margin:0 0 4px;font-size:16px;letter-spacing:normal;color:#26343a}
 #aering .pn .k{display:inline-block;font-size:12px;font-weight:700;padding:1px 10px;border-radius:999px;color:#fff;margin-left:6px;vertical-align:middle}
@@ -6370,12 +6376,12 @@ function build(){
  root.innerHTML='<div class="bar"><h2>テーマの輪</h2><button class="b" data-x="close">ホームへ</button></div>'
   +'<div class="in"><input type="text" id="aering-q" maxlength="30" placeholder="テーマを入れる(例:水、光、時間、鉄…)" autocomplete="off"><button class="b go" data-x="go">輪を広げる</button></div>'
   +'<div class="eg"><span>例:</span>'+EG.map(t=>'<button class="b" data-eg="'+t+'">'+t+'</button>').join('')+'</div>'
-  +'<div class="st"><canvas></canvas></div><div class="pn"></div>';
+  +'<div class="st"><canvas></canvas></div><div class="pn"></div><div class="sh" hidden><div class="shh"><b></b><button class="b" data-x="dclose">とじる ✕</button></div><div class="dt"></div></div>';
  document.body.appendChild(root);
- cv=root.querySelector('canvas');cx=cv.getContext('2d');panel=root.querySelector('.pn');inp=root.querySelector('input');
+ cv=root.querySelector('canvas');cx=cv.getContext('2d');panel=root.querySelector('.pn');sheet=root.querySelector('.sh');inp=root.querySelector('input');
  cv.style.touchAction='manipulation';
  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.x==='close')close();else if(b.dataset.x==='go')start(inp.value);else if(b.dataset.eg){inp.value=b.dataset.eg;start(b.dataset.eg);}});
+  if(b.dataset.x==='close')close();else if(b.dataset.x==='go')start(inp.value);else if(b.dataset.x==='dclose'){S.sel=-1;setPanel();}else if(b.dataset.x==='retry'){if(S.sel>=0){delete S.det[S.theme+'|'+S.sel];setPanel();}}else if(b.dataset.eg){inp.value=b.dataset.eg;start(b.dataset.eg);}});
  inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();start(inp.value);}});
  cv.addEventListener('pointerdown',e=>{const i=hit(e);S.sel=i;setPanel();});
  cv.addEventListener('pointermove',e=>{S.hov=hit(e);cv.style.cursor=S.hov>=-1&&S.hov!==-2?'pointer':'default';});
@@ -6393,7 +6399,17 @@ function geo(){const r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePi
 function hit(e){const g=S.geo;if(!g)return -2;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
  if(Math.hypot(x-g.cx,y-g.cy)<=g.rC+6)return -1;
  let best=-2,bd=1e9;for(let i=0;i<N;i++){const d=Math.hypot(x-g.P[i][0],y-g.P[i][1]);if(d<=g.rN+10&&d<bd){bd=d;best=i;}}return best;}
-function setPanel(){panel.textContent='';
+function detailPrompt(T,i){const f=F[i];const hint=i===6?'時代順に、できごとを並べた「## 年表」の節を必ず入れてください。':i===7?'場所ごとの例を入れてください。':i===5?'式や数の関係も、入れてください。':'';
+ return '「'+T+'」について、「'+f[0]+'」('+f[2]+')の分野から見たことを、できるだけ広く、くわしく、日本語で説明してください。'+hint+'「## 見出し」で始まる節を4〜6個、書いてください。各節は、短い段落か、「- 」で始まる箇条書きにします。最初の節は「## ひとことで」(2文以内)にします。確かなことだけを書き、年代・人名・数値は、確実なものだけ書いてください。わからないことは書かないでください。前置きやあいさつは不要です。';}
+async function detail(i){const key=S.theme+'|'+i,tok=S.tok;S.det[key]='load';let res;
+ try{const t=await AeliaTools.ask(detailPrompt(S.theme,i));const x=String(t||'').trim();res=x.length>20?{ok:1,text:x}:{fail:1};}catch(e){res={fail:1};}
+ if(tok!==S.tok)return;S.det[key]=res;if(S.sel===i)setPanel();}
+function fillDetail(dt,i){const c=S.det[S.theme+'|'+i];
+ if(c===undefined){detail(i);dt.className='dt';const l=document.createElement('div');l.className='ld';l.textContent='「'+S.theme+'」の「'+F[i][0]+'」について、くわしく調べています…';dt.appendChild(l);}
+ else if(c==='load'){const l=document.createElement('div');l.className='ld';l.textContent='「'+S.theme+'」の「'+F[i][0]+'」について、くわしく調べています…';dt.appendChild(l);}
+ else if(c.ok){try{AeliaTools.render(c.text,dt);}catch(e){dt.textContent=c.text;}const n=document.createElement('div');n.className='nt';n.textContent='AIが作った説明です。まちがいがあるかもしれないので、大事なことは、本や先生で確かめてください。';dt.appendChild(n);}
+ else{const l=document.createElement('div');l.className='ld';l.textContent='くわしい説明を作れませんでした(ネットワークやAIが使えない可能性があります)。';dt.appendChild(l);const b=document.createElement('button');b.dataset.x='retry';b.textContent='もう一度調べる';dt.appendChild(b);}}
+function setPanel(){panel.textContent='';sheet.hidden=true;
  const h=document.createElement('h3'),p=document.createElement('div');
  if(S.mode==='idle'){h.textContent='テーマを入れてみましょう';p.textContent='テーマを入れて「輪を広げる」を押すと、真ん中にテーマの輪が現れ、そこから16の分野の輪が広がって、線でつながります。輪をタップすると、そのつながりが読めます。';}
  else if(S.sel<0){h.textContent='「'+S.theme+'」の輪';
@@ -6403,7 +6419,8 @@ function setPanel(){panel.textContent='';
   const k=document.createElement('span');k.className='k';k.style.background=COLOR[S.sel].replace('64%','42%');k.textContent=(d&&d.k)||f[2].split('・')[0];h.appendChild(k);
   const t=document.createElement('div');t.textContent=S.mode==='load'?'調べています…':(d&&d.t)||'';if(t.textContent)p.appendChild(t);
   const q=document.createElement('div');q.className='q';q.textContent='考えてみよう: 「'+S.theme+'」を'+f[0]+'の目で見ると? '+f[3];p.appendChild(q);
-  if(S.mode==='ai'){const n=document.createElement('div');n.className='nt';n.textContent='AIが作った説明です。まちがいがあるかもしれません。';p.appendChild(n);}}
+  if(S.mode==='ai'){const n=document.createElement('div');n.className='nt';n.textContent='AIが作った説明です。まちがいがあるかもしれません。';p.appendChild(n);}
+  sheet.hidden=false;sheet.querySelector('.shh b').textContent=S.theme+' × '+f[0]+'(すべて)';const dt=sheet.querySelector('.dt');dt.textContent='';fillDetail(dt,S.sel);}
  panel.appendChild(h);panel.appendChild(p);}
 function qPrompt(T){return '「'+T+'」というテーマが、次の'+N+'個の分野と、どうつながるかを、日本語で説明してください。JSONだけを出力(前置き・コードブロック不要)。形式:{"items":[{"f":"分野名","k":"つながりのキーワード(8字以内)","t":"つながりの説明(60字以内。中学生にもわかる言葉で)"}]}。分野は、次の名前のとおりに、この順で'+N+'個ぜんぶ:'+F.map(x=>x[0]+'('+x[2]+')').join('、')+'。まちがいのない、確かなことだけを書くこと。つながりが弱い分野も、確かな範囲で、「直接の関係は小さいですが、…」の形で書く。';}
 async function fetchData(T,tok){
@@ -6414,7 +6431,7 @@ async function fetchData(T,tok){
  }catch(e){}
  if(tok!==S.tok)return;S.data=null;S.mode='q';setPanel();}
 function start(v){const T=String(v||'').trim().slice(0,30);if(!T){inp.focus();return;}
- S.theme=T;S.sel=-1;S.data=null;S.mode='load';S.tok++;S.t0=performance.now()-(S.reduce?5000:0);setPanel();try{inp.blur();}catch(e){}
+ S.theme=T;S.sel=-1;S.data=null;S.det={};S.mode='load';S.tok++;S.t0=performance.now()-(S.reduce?5000:0);setPanel();try{inp.blur();}catch(e){}
  fetchData(T,S.tok);}
 function dline(a,b,p,col,al,wd){if(p<=0)return;cx.strokeStyle=col;cx.globalAlpha=al;cx.lineWidth=wd;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(a[0]+(b[0]-a[0])*p,a[1]+(b[1]-a[1])*p);cx.stroke();cx.globalAlpha=1;}
 function frame(now){raf=requestAnimationFrame(frame);if(!root||root.hidden)return;
