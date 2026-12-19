@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="NdiJigi06xS-IfwN8_GyZt2ptgpLcFLjbETBxHjfcAo">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CVrzsVXjRCbJqNgZLP+u8Y/+C+E/ZArq5KqvzrqSKjQ=' 'sha256-2PIt7JiuplfF1gqt6l/Wv98EhC0QalstCjnKlz4eflQ=' 'sha256-Z5SUCXY5cJag5McgPTgxR2C+uaaMiG1cqGDQBXl+NpI=' 'sha256-kJlca9odLG8u41f2MXFCaFauwj4/o6PWGJhueMNmk/g='; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob: https: wss: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CVrzsVXjRCbJqNgZLP+u8Y/+C+E/ZArq5KqvzrqSKjQ=' 'sha256-KkXt4XdzuJNhDJeTDpIubCAE9bhZWjelGCMmbx66AK0=' 'sha256-Z5SUCXY5cJag5McgPTgxR2C+uaaMiG1cqGDQBXl+NpI=' 'sha256-kJlca9odLG8u41f2MXFCaFauwj4/o6PWGJhueMNmk/g='; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob: https: wss: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src data:">
 <meta name="referrer" content="no-referrer">
 <script>
 (function(){'use strict';
@@ -6502,6 +6502,7 @@ const AeliaHome=(function(){
    +'#aehome .hbk{margin:4px 0 0!important;gap:6px!important}#aehome .hbk button,#aehome .hbk a{font-size:12px!important;padding:6px 10px!important}#aehome .gsr{margin:2px 0 0;font-size:12px;opacity:.7;text-align:center;line-height:1.5}'
    +'@media(max-height:700px){#aehome{padding-top:48px;gap:5px}#aehome .cube{display:none}#aehome .sub{display:none}#aehome .ht span{display:none}#aehome .ht{padding:7px 12px}}'
    +'#aehome .ht.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}#aehome .ht.wide .aeic{margin:0}#aehome .ht.wide>b{flex:none}#aehome .ht.wide>span{flex:1}'
+   +'#aehome>.clk{position:fixed;top:max(14px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;line-height:1.15;padding:6px 16px;border-radius:16px;background:rgba(255,255,255,.88);color:#2b3868;box-shadow:0 8px 20px rgba(60,80,150,.16);pointer-events:none;font-variant-numeric:tabular-nums}#aehome>.clk b{font-size:20px;letter-spacing:.04em}#aehome>.clk small{font-size:11px;opacity:.75}@media(max-width:620px){#aehome>.clk{top:calc(max(14px,env(safe-area-inset-top,0px)) + 48px);padding:4px 14px}#aehome>.clk b{font-size:17px}}'
    +'#aehome>.hlp{position:fixed;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:3;margin:0;appearance:none;display:flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:700;padding:9px 14px 9px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.9);color:#2b3868;cursor:pointer;box-shadow:0 8px 20px rgba(60,80,150,.2)}#aehome>.hlp b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#4d5fa6;color:#fff;font-size:14px}'
    +'#aehome .mq{overflow:hidden;white-space:nowrap;width:min(640px,100%);text-align:left}#aehome .mq span{display:inline-block;padding-left:100%;animation:aemq 18s linear infinite;will-change:transform}@keyframes aemq{from{transform:translateX(0)}to{transform:translateX(-100%)}}@media(prefers-reduced-motion:reduce){#aehome .mq span{animation:none;padding-left:0}}'
    +'@media(max-height:900px){#aehome .ht{padding:5px 12px}#aehome .ht.main{padding:8px 16px}#aehome .cube{margin:-14px 0}#aehome .hg{gap:6px}}'
@@ -6534,9 +6535,13 @@ const AeliaHome=(function(){
      +'<button type="button" data-h="qrscreen">'+mk('qr')+'<span><b>ほかの端末とつなぐ</b><small>画面・画像・データを共有する</small></span></button>'
      +'<button type="button" data-h="qrhtml">'+mk('code')+'<span><b>HTMLファイルを共有</b><small>QRとコードで、HTMLを送る</small></span></button>'
      +'<button type="button" class="cl" data-h="qrclose">閉じる</button></div></div>'
+     +'<div class="clk" aria-live="off"><b></b><small></small></div>'
      +'<button type="button" class="hlp" data-h="help" aria-label="ヘルプ"><b>?</b>ヘルプ</button>'
      +'<button type="button" class="pg" data-h="prog" aria-label="プログラミングモード"><b>&lt;/&gt;</b>プログラミングモード</button>';
     document.body.appendChild(el);
+    (function(){const c=el.querySelector('.clk'),b=c.querySelector('b'),sm=c.querySelector('small'),W='日月火水木金土';
+     const tick=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');b.textContent=p(d.getHours())+':'+p(d.getMinutes());sm.textContent=(d.getMonth()+1)+'月'+d.getDate()+'日('+W[d.getDay()]+')';};
+     tick();setInterval(tick,5000);})();
 
   function aboutOpen(){
     const old=document.getElementById('aeabout-css');if(old)old.remove();
