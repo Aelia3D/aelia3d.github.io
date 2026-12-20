@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="NdiJigi06xS-IfwN8_GyZt2ptgpLcFLjbETBxHjfcAo">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CVrzsVXjRCbJqNgZLP+u8Y/+C+E/ZArq5KqvzrqSKjQ=' 'sha256-oy+lx48bpXlsHlCDZQ7Mti9TlY7OcZZjiP/KhvpR05M=' 'sha256-ItAnro5yBz8Z1OJjTnLC6JYGfQfxRLkgprSshERrmtc=' 'sha256-kJlca9odLG8u41f2MXFCaFauwj4/o6PWGJhueMNmk/g='; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob: https: wss: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CVrzsVXjRCbJqNgZLP+u8Y/+C+E/ZArq5KqvzrqSKjQ=' 'sha256-LXQa5BnrabSPKSni2kfediqt9e8EjkwMTtYQnHtmbbU=' 'sha256-ItAnro5yBz8Z1OJjTnLC6JYGfQfxRLkgprSshERrmtc=' 'sha256-kJlca9odLG8u41f2MXFCaFauwj4/o6PWGJhueMNmk/g='; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob: https: wss: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src data:">
 <meta name="referrer" content="no-referrer">
 <script>
 (function(){'use strict';
@@ -244,20 +244,20 @@ function end(){clearInterval(tm);tm=0;if(ov){ov.remove();ov=null;}until=0;sv(0);
  [...document.body.children].forEach(c=>{if(c.hasAttribute('data-pn-inert')){c.inert=false;c.removeAttribute('data-pn-inert');}});}
 function show(u){until=u;if(ov)return;
  if(!document.getElementById('aepn-css')){const s=document.createElement('style');s.id='aepn-css';
-  s.textContent='#aepn{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#fff1f0,#ffe3e0 55%,#ffd9d6);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#4a1d1d;-webkit-user-select:none;user-select:none;overflow:auto}'+
-  '#aepn .c{width:min(440px,100%);background:#fff;border-radius:24px;padding:28px 24px 24px;text-align:center;box-shadow:0 18px 50px rgba(160,40,40,.22);border:2px solid #f3b4b0}'+
-  '#aepn .w{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:#ffe3e0;display:flex;align-items:center;justify-content:center;font-size:34px;animation:aepnp 1.6s ease-in-out infinite}'+
-  '@keyframes aepnp{50%{transform:scale(1.08)}}'+
-  '#aepn .e{display:inline-block;margin:4px 0 12px;padding:5px 14px;border-radius:999px;background:#c62828;color:#fff;font-weight:800;letter-spacing:.08em;font-size:14px}'+
-  '#aepn h1{margin:0 0 10px;font-size:21px;line-height:1.5}#aepn p{margin:0 0 8px;font-size:14px;line-height:1.8}'+
-  '#aepn .r{position:relative;width:132px;height:132px;margin:16px auto 8px}#aepn .r svg{transform:rotate(-90deg)}#aepn .r b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:38px;line-height:1;color:#c62828}#aepn .r b small{font-size:12px;font-weight:600;margin-top:4px;color:#7a4a4a}'+
-  '#aepn .n{font-size:12px;color:#8a5a5a}';
+  s.textContent='#aepn{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:20px;background:#000;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#eee;-webkit-user-select:none;user-select:none;overflow:auto}'+
+  '#aepn .c{width:min(440px,100%);background:#0c0c0c;border-radius:20px;padding:28px 24px 24px;text-align:center;border:1px solid #2c2c2c}'+
+  '#aepn .w{width:84px;height:84px;margin:0 auto 12px}#aepn .w svg{display:block;animation:aepnp 2.4s ease-in-out infinite}'+
+  '@keyframes aepnp{50%{opacity:.55}}'+
+  '#aepn .e{margin:4px 0 14px;color:#ff3b30;font-weight:800;letter-spacing:.08em;font-size:17px}'+
+  '#aepn h1{margin:0 0 12px;font-size:20px;line-height:1.6;color:#fff}#aepn p{margin:0 0 8px;font-size:14px;line-height:1.9;color:#ddd}'+
+  '#aepn .r{position:relative;width:132px;height:132px;margin:16px auto 8px}#aepn .r svg{transform:rotate(-90deg)}#aepn .r b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:38px;line-height:1;color:#fff}#aepn .r b small{font-size:12px;font-weight:600;margin-top:4px;color:#aaa}'+
+  '#aepn .n{font-size:12px;color:#999}';
   document.head.appendChild(s);}
  ov=document.createElement('div');ov.id='aepn';ov.setAttribute('role','alertdialog');ov.setAttribute('aria-live','assertive');ov.tabIndex=-1;
- ov.innerHTML='<div class="c"><div class="w">⚠️</div><div class="e">エラー番号 AE-4031</div><h1>不適切な言葉づかいが<br>見つかりました</h1>'+
- '<p>人をきずつける言葉や、らんぼうな言葉は使えません。</p><p>そのため、いまから30秒のあいだ、Aeliaのすべての機能を停止します。</p>'+
- '<div class="r"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="58" fill="none" stroke="#ffe3e0" stroke-width="10"/><circle class="pg" cx="66" cy="66" r="58" fill="none" stroke="#e53935" stroke-width="10" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="0"/></svg><b><span class="t">30</span><small>のこり(秒)</small></b></div>'+
- '<p class="n">この画面は、時間が来ると自動で消えます。<br>やさしい言葉で、また使ってね。くり返すと、そのたびに停止します。</p></div>';
+ ov.innerHTML='<div class="c"><div class="w"><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="36" fill="none" stroke="#fff" stroke-width="7"/><path d="M17 67L67 17" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="35" y="26" width="14" height="5" rx="2.5" fill="#fff" opacity=".0"/></svg></div><div class="e">エラー番号 AE-4031</div><h1>不適切な言葉遣いを<br>検出致しました</h1>'+
+ '<p>他人を傷付ける言葉や、乱暴な言葉は、ご利用頂けません。</p><p>つきましては、只今より30秒間、Aeliaの全機能を停止致します。</p>'+
+ '<div class="r"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="58" fill="none" stroke="#2a2a2a" stroke-width="10"/><circle class="pg" cx="66" cy="66" r="58" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="0"/></svg><b><span class="t">30</span><small>残り時間(秒)</small></b></div>'+
+ '<p class="n">時間が経過致しますと、この画面は自動で消えます。<br>穏やかな言葉遣いで、再びご利用下さいませ。<br>繰り返されますと、その都度停止致します。</p></div>';
  [...document.body.children].forEach(c=>{if(c!==ov&&!c.inert){c.inert=true;c.setAttribute('data-pn-inert','1');}});
  document.body.appendChild(ov);EV.forEach(n=>window.addEventListener(n,block,true));
  try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();ov.focus();}catch(e){}
