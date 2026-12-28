@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eamugu.com/sitemap.xml
