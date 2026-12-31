@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CHEMELIA</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-shuwR9vB0RbRLVnSEP8HeGiO4FPOM+T+Q0pZmmbifcE=' 'sha256-nyW1HbanIBN9yaykECl2m+wNQADmsSecgHtwh/Y0OKs=' 'sha256-sq6uXQpxjNBrfzdE7xrffKTJesyhVolTjAVWH715Cq8=' 'sha256-8NANxjgjwX36WOvly2Jpoh4X/ouowVUyRdrOvnRCff0='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; media-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<script>if(top!==self){try{top.location.replace(self.location.href)}catch(e){document.documentElement.innerHTML=''}}</script>
 <style>
 :root{--g:#3dce8f;--d:#24364f;--ink:#24364f}*{box-sizing:border-box}
 body{margin:0;font-family:"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fbfefd,#eef6fc 55%,#f1eefd) fixed;min-height:100vh;overflow-x:hidden}
@@ -209,9 +212,9 @@ const icon=d=>`<svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 function show(last){const name=draw(last),[f,m]=formula(),one=M.cells.length==1;let c='';
 if(one){const r=[0,1,2,3,4,5].map(i=>M.s[i]);if(!Object.keys(M.s).some(k=>k.includes('.')))c=COMMON[key(r)]}
 else{const v=Object.values(M.s);if(M.cells.length==2&&v.length==1&&v[0]=='hyd')c=name.match(/\d/)[0]+'-ナフトール'}
-$('#res').innerHTML=`<div id="nm" aria-live="polite">${name}</div>${c?`<div>慣用名など：<b>${c}</b></div>`:''}<div>分子式 ${f}　分子量 ${m}</div><button class="btn" onclick="undo()">${icon('M9 7L4 12l5 5M4 12h11a5 5 0 010 10')}1つ戻す</button><button class="btn" onclick="change({cells:[[0,0]],s:{}})">${icon('M5 5l14 14M19 5L5 19')}すべて外す</button>`}
+$('#res').innerHTML=`<div id="nm" aria-live="polite">${name}</div>${c?`<div>慣用名など：<b>${c}</b></div>`:''}<div>分子式 ${f}　分子量 ${m}</div><button class="btn" data-a="undo">${icon('M9 7L4 12l5 5M4 12h11a5 5 0 010 10')}1つ戻す</button><button class="btn" data-a="clear">${icon('M5 5l14 14M19 5L5 19')}すべて外す</button>`}
 function change(next,last){hist.push(M);M=next;show(last)}
-function undo(){if(hist.length){M=hist.pop();show()}}
+function undo(){if(hist.length){M=hist.pop();show()}} document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,n=b.dataset.n;if(a=='undo')undo();else if(a=='clear')change({cells:[[0,0]],s:{}});else if(a=='elem')elem(+n);else if(a=='pick')pick(n)});
 const strip=(s,id)=>{delete s[id];for(const k in s)if(k.startsWith(id+'.'))delete s[k]};
 function put(g,id,from){const s={...M.s};if(from!=null&&from!=id){if(g=='phe')for(let k=1;k<6;k++)if(s[from+'.'+k]&&!id.includes('.'))s[id+'.'+k]=s[from+'.'+k];strip(s,from)}if(s[id]!=g){if(from==null)strip(s,id);s[id]=g}change({cells:M.cells,s},id)}
 const remove=id=>{const s={...M.s};strip(s,id);change({cells:M.cells,s})};
@@ -236,14 +239,14 @@ function pick(t){tab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.
 function elem(z){const[r,c]=pos(z),st=[1,2,7,8,9,10,17,18,36,54,86].includes(z)?'気体':[35,80].includes(z)?'液体':z>99?'不明':'固体';
 $('#el').innerHTML=`<div class="big" style="animation:pop .5s"><b>${SYMB[z-1]}</b><span>${NM[z-1]}</span></div><div>原子番号 ${z}<br>原子量 ${AW[z-1]}<br>${r>7?(r==8?'ランタノイド':'アクチノイド'):`第${r}周期・${c}族`}<br>常温の状態：${st}${z<=20?`<br>電子配置 ${[2,8,8,2].map((m,i)=>{const e=Math.min(m,Math.max(0,z-[0,2,10,18][i]));return e?'KLMN'[i]+e:''}).join(' ')}`:''}</div>`;
 document.querySelectorAll('.pt button').forEach((b,i)=>b.classList.toggle('on',i==z-1))}
-const table=()=>`<div class="pt">${SYMB.map((s,i)=>{const[r,c]=pos(i+1);return`<button onclick="elem(${i+1})" style="grid-area:${r}/${c};animation-delay:${(r+c)*25}ms;background:${r>7?'#f6e6f4':c==18?'#ece5fd':c==17?'#e6f3d8':c<3&&i?'#ffe4e6':c>2&&c<13?'#e1ecfc':'#fff5d9'}">${i+1}<b>${s}</b><small>${NM[i]}</small></button>`}).join('')}</div>`;
+const table=()=>`<div class="pt">${SYMB.map((s,i)=>{const[r,c]=pos(i+1);return`<button data-a="elem" data-n="${i+1}" style="grid-area:${r}/${c};animation-delay:${(r+c)*25}ms;background:${r>7?'#f6e6f4':c==18?'#ece5fd':c==17?'#e6f3d8':c<3&&i?'#ffe4e6':c>2&&c<13?'#e1ecfc':'#fff5d9'}">${i+1}<b>${s}</b><small>${NM[i]}</small></button>`}).join('')}</div>`;
 const hexPath='M50 6L88 28V72L50 94L12 72V28Z';
 const rnd=(n,f)=>[...Array(n).keys()].map(f).join('');
 function scene(){return rnd(12,i=>`<svg class="hex" viewBox="0 0 100 100" width="${30+i*13%55}" style="left:${i*8+3}%;animation-duration:${10+i*3%9}s;animation-delay:-${i*2.3}s"><path d="${hexPath}"/></svg>`)}
 function route(){const h=location.hash.slice(1)||'home',v=$('#v');drag=null;$('#ghost').style.display='none';
 document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+(['lab','table'].includes(h)?h:'home')));
 $('#bg').innerHTML=h=='lab'||h=='table'?'':scene();
-if(h=='lab'){v.innerHTML=`<div class="page"><h1>ベンゼン</h1><div class="lab"><div class="box"><svg id="mol" aria-label="分子の構造"></svg><small>基を H の近くへ引っぱって指を離すと結合します。基を押してから H を押しても付きます。付いた基は押すと外れます。ベンゼン環を H に付けると、その環にも基を付けられます。辺（点線）に重ねると縮合し、3環まで作れます（縮合は基を付ける前に行います）。</small></div><div class="box"><div class="tabs">${[['c','炭素'],['o','酸素'],['n','窒素'],['x','その他']].map(([t,n])=>`<button class="tab" data-t="${t}" onclick="pick('${t}')">${n}</button>`).join('')}</div><div id="pal"></div></div><div class="box" id="res"></div></div></div>`;
+if(h=='lab'){v.innerHTML=`<div class="page"><h1>ベンゼン</h1><div class="lab"><div class="box"><svg id="mol" aria-label="分子の構造"></svg><small>基を H の近くへ引っぱって指を離すと結合します。基を押してから H を押しても付きます。付いた基は押すと外れます。ベンゼン環を H に付けると、その環にも基を付けられます。辺（点線）に重ねると縮合し、3環まで作れます（縮合は基を付ける前に行います）。</small></div><div class="box"><div class="tabs">${[['c','炭素'],['o','酸素'],['n','窒素'],['x','その他']].map(([t,n])=>`<button class="tab" data-t="${t}" data-a="pick" data-n="${t}">${n}</button>`).join('')}</div><div id="pal"></div></div><div class="box" id="res"></div></div></div>`;
 sel=null;pick(tab);const m=$('#mol');m.onpointerdown=e=>{const q=k=>e.target.closest(`[data-${k}]`),a=q('at'),s=q('slot'),f=q('fuse'),x=q('ring');
 if(f)fuse(+f.dataset.fuse);else if(a)start(e,M.s[a.dataset.at],a.dataset.at);else if(s&&sel&&!(sel=='phe'&&s.dataset.slot.includes('.')))put(sel,s.dataset.slot);else if(x&&!Object.keys(M.s).length){const k=[[0,0]];M.cells.slice(1).forEach((c,n)=>{if(n!=+x.dataset.ring&&k.some(y=>adj(y,c)))k.push(c)});change({cells:k,s:{}})}};show()}
 else if(h=='table'){v.innerHTML=`<div class="page"><h1>元素周期表</h1><div class="box" id="el"></div><div class="box scroll">${table()}</div></div>`;elem(1)}
